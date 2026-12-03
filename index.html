@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Turn any script into a clean WAV voiceover with Gemini TTS. Bring your own Gemini key; it never leaves your browser."
+    />
+    <meta name="theme-color" content="#faf7f0" />
+    <title>Voice Maker — Gemini TTS</title>
+    <script>
+      try {
+        var saved = localStorage.getItem("gvm.theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
