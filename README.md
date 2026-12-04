@@ -1,5 +1,7 @@
 # Voice Maker — Gemini TTS
 
+**Live app:** https://gemini-voice-maker.vercel.app
+
 A fast browser-only text-to-speech app. Bring your own Google Gemini API key, paste a script, pick one of 30 voices, and download a clean WAV.
 
 - No backend, no database, no login.

@@ -34,6 +34,41 @@ const SAMPLE =
   "Type anything — a YouTube script, a reel, a whole chapter — and pick a voice. In about thirty seconds you get a clean WAV file you can drop straight into your edit.\n\n" +
   "Try Hindi, English, or the two mixed together. Gemini reads it the way you wrote it.";
 
+const FAQ: Array<{ q: string; a: string }> = [
+  {
+    q: "Is Voice Maker free to use?",
+    a: "Yes. The app itself is free and there is no signup. You use your own Google Gemini API key, and Gemini TTS includes a free tier, so short voiceovers usually cost nothing.",
+  },
+  {
+    q: "Do I need an account or login?",
+    a: "No. There is no account, no email and no server. Your key is stored only in your browser's local storage and sent directly to Google.",
+  },
+  {
+    q: "Which Gemini TTS voices can I choose?",
+    a: "All 30 prebuilt Gemini voices, 15 female and 15 male, including Kore, Puck, Charon, Zephyr, Fenrir, Aoede, Sulafat and Sadaltager.",
+  },
+  {
+    q: "Can I download the audio as a WAV file?",
+    a: "Yes. Every generation ends with a 24 kHz, 16-bit mono WAV you can download and drop straight into Premiere, CapCut, DaVinci Resolve or Audacity.",
+  },
+  {
+    q: "Does it work for Hindi and Hinglish scripts?",
+    a: "Yes. Language auto-detect handles mixed Hindi-English (Hinglish) scripts, and you can also pin the language to Hindi, English (India), Urdu, Tamil or any of 30+ options.",
+  },
+  {
+    q: "How long does one voiceover take?",
+    a: "A short script renders in about 30 seconds. Longer scripts are split into sentence-safe chunks and generated in parallel, then stitched into a single WAV.",
+  },
+  {
+    q: "Is my API key safe?",
+    a: "The key never touches our servers because there are no servers. It stays in this browser's local storage and goes directly to Google's Gemini endpoint. You can remove it any time.",
+  },
+  {
+    q: "Can I use the generated audio commercially?",
+    a: "Commercial use is governed by Google's Gemini API terms and the voice you pick. Check Google's terms for your use case before publishing.",
+  },
+];
+
 type Engine = "gemini" | "device";
 type Status = "idle" | "working" | "done";
 
@@ -333,7 +368,7 @@ export default function App() {
             Gemini TTS · runs in your browser
           </p>
           <h1 className="h1">
-            Give your words a <em>voice.</em>
+            Free AI voice generator. Give your words a <em>voice.</em>
           </h1>
           <p className="lede">
             Paste a script, pick one of thirty Gemini voices, and get a clean WAV in about half a minute. No
@@ -746,8 +781,102 @@ export default function App() {
           </div>
         </section>
 
+        <section className="seo" aria-labelledby="seo-heading">
+          <div className="seoBlock">
+            <h2 className="seoTitle" id="seo-heading">
+              A free AI voice generator that runs in your browser
+            </h2>
+            <p className="seoText">
+              Voice Maker turns a written script into a finished voiceover without a recording booth, a
+              subscription or a login. Paste your text, choose one of 30 Gemini TTS voices, and download a
+              24 kHz WAV you can drop straight into Premiere, CapCut, DaVinci Resolve or Audacity. Because the
+              app calls Google&apos;s Gemini API directly from your browser, your script and your API key never
+              pass through our server.
+            </p>
+          </div>
+
+          <div className="seoGrid">
+            <article className="seoCard">
+              <h3>YouTube Shorts and Reels voiceovers</h3>
+              <p>
+                Short, punchy scripts render in seconds. Pick an upbeat voice like Puck or Fenrir for reels,
+                or a calmer voice like Kore for tutorials, and export a clean WAV with no watermark.
+              </p>
+            </article>
+            <article className="seoCard">
+              <h3>Hindi, Hinglish and Indian English</h3>
+              <p>
+                Mixed Hindi-English scripts are common on Indian YouTube. Language auto-detect reads
+                &ldquo;Aaj hum baat karenge&rdquo; the way you wrote it, and you can pin Hindi or English
+                (India) for consistent delivery.
+              </p>
+            </article>
+            <article className="seoCard">
+              <h3>Narration, audiobooks and explainers</h3>
+              <p>
+                Long chapters are split into sentence-safe chunks, generated in parallel and stitched into one
+                file, so a 10-minute narration still arrives as a single WAV instead of twenty fragments.
+              </p>
+            </article>
+          </div>
+
+          <div className="seoBlock" id="voices">
+            <h2 className="seoTitle">All 30 Gemini TTS voices</h2>
+            <p className="seoText">
+              Gemini ships 30 prebuilt voices: 15 female and 15 male. Each one has a different texture, from
+              firm and informative to breezy and excitable. Hover a name in the picker above to hear how it is
+              described, or start with these common choices.
+            </p>
+            <ul className="seoVoiceList">
+              {voiceCatalog.voices.map((item) => (
+                <li key={item.name}>
+                  <strong>{item.name}</strong>
+                  <span>
+                    {item.gender} · {item.tag}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="seoBlock">
+            <h2 className="seoTitle">Go deeper</h2>
+            <div className="seoLinks">
+              <a href="/gemini-tts-voices">
+                Gemini TTS voices — all 30 names, gender and style
+                <span>Reference list</span>
+              </a>
+              <a href="/hinglish-text-to-speech">
+                Hinglish text to speech — Hindi-English scripts
+                <span>Guide</span>
+              </a>
+              <a href="/free-text-to-speech-wav-download">
+                Free text to speech with WAV download
+                <span>Guide</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="seoBlock" id="faq">
+            <h2 className="seoTitle">Frequently asked questions</h2>
+            <div className="faqList">
+              {FAQ.map((item) => (
+                <details key={item.q} className="faqItem">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <footer className="foot">
           <span>Voice Maker · powered by Gemini TTS</span>
+          <nav className="footLinks" aria-label="Site">
+            <a href="/gemini-tts-voices">Gemini TTS voices</a>
+            <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+            <a href="/free-text-to-speech-wav-download">WAV download</a>
+          </nav>
           <span>
             Your key stays in this browser.{" "}
             <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">

@@ -3,12 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Voice Maker — Free Gemini TTS Voice Generator &amp; WAV Download</title>
     <meta
       name="description"
-      content="Turn any script into a clean WAV voiceover with Gemini TTS. Bring your own Gemini key; it never leaves your browser."
+      content="Free AI voice generator with 30 Gemini TTS voices. Paste a script and download a clean WAV in about 30 seconds. Hindi, Hinglish and 30+ languages. No signup."
     />
+    <meta
+      name="keywords"
+      content="ai voice generator, gemini tts, gemini tts voices, text to speech, free voice generator, text to speech wav download, hinglish text to speech, hindi text to speech, voice generator no signup, youtube shorts voiceover, ai voiceover generator, voice maker"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="author" content="Voice Maker" />
     <meta name="theme-color" content="#faf7f0" />
-    <title>Voice Maker — Gemini TTS</title>
+    <link rel="canonical" href="https://gemini-voice-maker.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://gemini-voice-maker.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://gemini-voice-maker.vercel.app/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voice Maker" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Free Gemini TTS Voice Generator — 30 AI Voices, WAV Download" />
+    <meta
+      property="og:description"
+      content="Paste a script, pick one of 30 Gemini voices, download a clean WAV in about 30 seconds. Hindi, Hinglish and 30+ languages. No signup, no watermark."
+    />
+    <meta property="og:url" content="https://gemini-voice-maker.vercel.app/" />
+    <meta property="og:image" content="https://gemini-voice-maker.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Voice Maker — free Gemini TTS voice generator" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Gemini TTS Voice Generator — 30 AI Voices" />
+    <meta
+      name="twitter:description"
+      content="Turn any script into a natural AI voiceover and download a WAV. 30 voices, Hindi and Hinglish, no signup."
+    />
+    <meta name="twitter:image" content="https://gemini-voice-maker.vercel.app/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://generativelanguage.googleapis.com" />
+
     <script>
       try {
         var saved = localStorage.getItem("gvm.theme");
@@ -16,9 +59,142 @@
         if (dark) document.documentElement.classList.add("dark");
       } catch (error) {}
     </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://gemini-voice-maker.vercel.app/#app",
+            "name": "Voice Maker",
+            "alternateName": "Voice Maker — Gemini TTS Voice Generator",
+            "url": "https://gemini-voice-maker.vercel.app/",
+            "description": "Free AI voice generator powered by Google Gemini TTS. Paste a script, choose one of 30 prebuilt voices, and download a 24 kHz WAV. Supports Hindi, Hinglish and 30+ languages.",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Text to Speech",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript and a Google Gemini API key.",
+            "inLanguage": ["en", "hi"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "30 Gemini TTS prebuilt voices, 15 female and 15 male",
+              "Purpose, expression, accent and language direction",
+              "Hindi, Hinglish and 30+ language support",
+              "Long scripts split into chunks and stitched into one WAV",
+              "24 kHz 16-bit mono WAV download",
+              "Free on-device browser voices",
+              "API key stored only in the browser"
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Voice Maker",
+              "url": "https://gemini-voice-maker.vercel.app/"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://gemini-voice-maker.vercel.app/#website",
+            "url": "https://gemini-voice-maker.vercel.app/",
+            "name": "Voice Maker",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://gemini-voice-maker.vercel.app/#app" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://gemini-voice-maker.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Voice Maker free to use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The app itself is free and there is no signup. You use your own Google Gemini API key, and Gemini TTS includes a free tier, so short voiceovers usually cost nothing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an account or login?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. There is no account, no email and no server. Your key is stored only in your browser's local storage and sent directly to Google."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Gemini TTS voices can I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All 30 prebuilt Gemini voices, 15 female and 15 male, including Kore, Puck, Charon, Zephyr, Fenrir, Aoede, Sulafat and Sadaltager."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download the audio as a WAV file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every generation ends with a 24 kHz, 16-bit mono WAV you can download and drop straight into Premiere, CapCut, DaVinci Resolve or Audacity."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work for Hindi and Hinglish scripts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Language auto-detect handles mixed Hindi-English (Hinglish) scripts, and you can also pin the language to Hindi, English (India), Urdu, Tamil or any of 30+ options."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does one voiceover take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A short script renders in about 30 seconds. Longer scripts are split into sentence-safe chunks and generated in parallel, then stitched into a single WAV."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my API key safe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The key never touches our servers because there are no servers. It stays in this browser's local storage and goes directly to Google's Gemini endpoint. You can remove it any time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the generated audio commercially?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Commercial use is governed by Google's Gemini API terms and the voice you pick. Check Google's terms for your use case before publishing."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width:720px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>Voice Maker — free Gemini TTS voice generator</h1>
+        <p>
+          Voice Maker turns a script into a voiceover with 30 Gemini TTS voices and downloads a 24 kHz WAV.
+          The generator needs JavaScript. If it does not load, open these pages instead:
+        </p>
+        <ul>
+          <li><a href="/gemini-tts-voices">All 30 Gemini TTS voices, with gender and style</a></li>
+          <li><a href="/hinglish-text-to-speech">Hinglish text to speech guide</a></li>
+          <li><a href="/free-text-to-speech-wav-download">Free text to speech WAV download</a></li>
+        </ul>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

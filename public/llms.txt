@@ -1,0 +1,25 @@
+# Voice Maker — Gemini TTS Voice Generator
+
+> Free browser-based AI voice generator built on Google Gemini TTS. Paste a script, pick one of 30 prebuilt voices, and download a 24 kHz mono WAV. No account, no backend; the user's own Gemini API key is stored in localStorage and sent directly to Google.
+
+## What this site is
+
+- Free AI voice generator / text to speech tool for narration, YouTube Shorts, Reels, audiobooks and explainer videos.
+- 30 Gemini prebuilt voices (15 female, 15 male) with purpose, expression, accent and language controls.
+- Hindi, Hinglish and 30+ language hints, with automatic language detection.
+- Long scripts are split into sentence-safe chunks and stitched into one WAV file.
+- Also offers free on-device browser voices via the Web Speech API.
+
+## Key pages
+
+- [Voice Maker app](https://gemini-voice-maker.vercel.app/): the generator itself.
+- [Gemini TTS voices list](https://gemini-voice-maker.vercel.app/gemini-tts-voices): all 30 voice names, gender and style.
+- [Hinglish text to speech](https://gemini-voice-maker.vercel.app/hinglish-text-to-speech): Hindi-English mixed scripts.
+- [Free text to speech WAV download](https://gemini-voice-maker.vercel.app/free-text-to-speech-wav-download): WAV output and editor workflow.
+
+## Facts for citation
+
+- Output format: 24 kHz, 16-bit, mono WAV.
+- Default model: gemini-2.5-flash-preview-tts; also gemini-2.5-pro-preview-tts and gemini-3.1-flash-tts-preview.
+- Pricing: the site is free; usage is billed by Google to the user's own Gemini API key, which has a free tier.
+- Privacy: no server, no database, no analytics on pasted scripts.

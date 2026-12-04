@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hinglish Text to Speech — Natural Hindi-English AI Voiceover</title>
+    <meta
+      name="description"
+      content="Turn Hinglish scripts into natural AI voiceovers. How Hindi-English mixed text should be written and read, plus a free browser generator with 30 Gemini voices and WAV download."
+    />
+    <link rel="canonical" href="https://gemini-voice-maker.vercel.app/hinglish-text-to-speech" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Hinglish Text to Speech — Natural Hindi-English AI Voiceover" />
+    <meta
+      property="og:description"
+      content="Why most TTS tools break on mixed Hindi-English scripts, and how to get a natural Hinglish voiceover with Gemini TTS."
+    />
+    <meta property="og:url" content="https://gemini-voice-maker.vercel.app/hinglish-text-to-speech" />
+    <meta property="og:image" content="https://gemini-voice-maker.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg: #faf7f0;
+        --fg: #2b2520;
+        --muted: #6b6259;
+        --line: #e4ddd2;
+        --card: #fffdf9;
+        --brand: #e8451c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--brand); }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px 70px; }
+      header.bar { border-bottom: 1px solid var(--line); background: var(--bg); }
+      .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+      .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; color: var(--fg); font-size: 17px; }
+      .brand b { color: var(--brand); font-style: italic; }
+      .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--brand); display: inline-flex; align-items: center; justify-content: center; gap: 2px; }
+      .mark i { display: block; width: 3px; border-radius: 2px; background: #fff8f2; }
+      .mark i:nth-child(1) { height: 7px; }
+      .mark i:nth-child(2) { height: 13px; }
+      .mark i:nth-child(3) { height: 17px; }
+      .mark i:nth-child(4) { height: 9px; }
+      .cta { display: inline-flex; align-items: center; gap: 7px; background: var(--brand); color: #fff8f2; text-decoration: none; padding: 9px 15px; border-radius: 9px; font-size: 14px; font-weight: 600; }
+      .cta:hover { background: #c93a14; }
+      h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 34px 0 14px; }
+      h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(22px, 3.4vw, 28px); letter-spacing: -0.01em; margin: 40px 0 10px; }
+      h3 { font-size: 17px; margin: 24px 0 6px; }
+      p { margin: 0 0 14px; }
+      .lede { font-size: 18px; color: var(--muted); }
+      .eyebrow { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand); margin: 30px 0 0; }
+      .note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 8px; padding: 14px 16px; margin: 18px 0; }
+      .note p:last-child { margin: 0; }
+      table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 14.5px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: #f4efe6; }
+      tr:last-child td { border-bottom: 0; }
+      ul, ol { padding-left: 20px; }
+      li { margin-bottom: 6px; }
+      details { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin-bottom: 8px; }
+      summary { cursor: pointer; font-weight: 600; }
+      details p { margin: 8px 0 0; color: var(--muted); }
+      .box { margin: 34px 0; padding: 22px; border-radius: 14px; background: #fff4ee; border: 1px solid #f3c9b8; }
+      .box h2 { margin-top: 0; }
+      .example { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; background: #f4efe6; padding: 2px 6px; border-radius: 5px; }
+      footer { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--brand); }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Hinglish Text to Speech: Natural Hindi-English AI Voiceover",
+        "description": "How to turn mixed Hindi-English scripts into natural AI voiceovers, and why most text-to-speech tools mispronounce Hinglish.",
+        "inLanguage": ["en", "hi"],
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": "https://gemini-voice-maker.vercel.app/hinglish-text-to-speech",
+        "author": { "@type": "Organization", "name": "Voice Maker" },
+        "publisher": { "@type": "Organization", "name": "Voice Maker" }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/"><span class="mark"><i></i><i></i><i></i><i></i></span>Voice<b>Maker</b></a>
+        <a class="cta" href="/">Open the generator</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="eyebrow">Guide</p>
+      <h1>Hinglish text to speech: natural Hindi-English voiceovers</h1>
+      <p class="lede">
+        Hinglish is how a few hundred million people actually write online — Hindi grammar with English words
+        dropped in, or the reverse. The problem is that most text-to-speech engines treat it as a mistake:
+        they read the Hindi words with an English accent, or the English words with a Hindi one.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>What good Hinglish TTS sounds like:</strong> "Aaj hum baat karenge AI voiceover ke baare mein"
+          should switch pronunciation mid-sentence without a pause, an accent jump, or a robotic reset.
+        </p>
+      </div>
+
+      <h2>Why most TTS tools break on Hinglish</h2>
+      <p>
+        Three things usually go wrong, and all three come from the same design choice: treating a mixed script
+        as two languages glued together instead of one way of speaking.
+      </p>
+      <h3>1. One voice, two phoneme sets</h3>
+      <p>
+        An English-only voice has no retroflex consonants, so <em>aaj</em> becomes "aaj" with a flat vowel and
+        <em>baat</em> loses its dental t. A Hindi-only voice does the opposite to words like "voiceover" and
+        "AI", stretching them into something no Indian creator would say.
+      </p>
+      <h3>2. Script detection on the whole paragraph</h3>
+      <p>
+        If the model decides the paragraph is English because 60% of the tokens are English, it applies English
+        rules to the Hindi half. Good Hinglish handling has to work sentence by sentence, sometimes word by word.
+      </p>
+      <h3>3. Romanised Hindi</h3>
+      <p>
+        Many creators write <span class="example">aaj hum baat karenge</span> instead of
+        <span class="example">आज हम बात करेंगे</span>. That is fine for a modern model trained on
+        code-switching, but older engines read the Latin letters literally.
+      </p>
+
+      <h2>How to write a Hinglish script that reads well</h2>
+      <p>
+        The model reads what you give it, so the biggest gains come before you press generate.
+      </p>
+      <ul>
+        <li><strong>Keep sentences short.</strong> One idea per sentence. Long compound sentences force the model to guess where the language switches.</li>
+        <li><strong>Pick one spelling per word.</strong> Mixing <em>nahi</em>, <em>nahin</em> and <em>नहीं</em> in the same script makes pronunciation inconsistent.</li>
+        <li><strong>Punctuate the switch.</strong> A comma before an English phrase gives the model a natural place to change pronunciation.</li>
+        <li><strong>Spell brand names normally.</strong> "OpenAI", "Canva", "Instagram" should stay in Latin script even inside a Hindi sentence.</li>
+        <li><strong>Avoid all-caps emphasis.</strong> Use a full stop instead; capitalised words are sometimes read letter by letter.</li>
+      </ul>
+
+      <h2>Hinglish, Hindi and English compared</h2>
+      <table>
+        <thead>
+          <tr><th>Script</th><th>Example</th><th>Best setting</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pure Hindi</td><td>आज हम बात करेंगे</td><td>Pin language to Hindi (hi-IN)</td></tr>
+          <tr><td>Romanised Hindi</td><td>aaj hum baat karenge</td><td>Auto-detect, Hindi-leaning voice</td></tr>
+          <tr><td>Hinglish</td><td>Aaj hum AI voiceover ki baat karenge</td><td>Auto-detect, no accent direction</td></tr>
+          <tr><td>Indian English</td><td>Today we will talk about AI voiceovers</td><td>English (India) + Indian English accent</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Auto-detect is the right default for Hinglish because the language changes inside the script. Pin the
+        language only when the whole script is one language and you want the delivery to stay locked.
+      </p>
+
+      <h2>Generate a Hinglish voiceover in three steps</h2>
+      <ol>
+        <li>Paste the script into Voice Maker and leave <strong>Language</strong> on auto-detect.</li>
+        <li>Pick a voice — Sulafat and Kore tend to handle mixed sentences smoothly — and set <strong>Expression</strong> to conversational.</li>
+        <li>Generate, listen for pronunciation slips on names and numbers, then download the WAV.</li>
+      </ol>
+      <p>
+        If one word comes out wrong, change its spelling rather than the whole voice. Hinglish is forgiving
+        about spelling and unforgiving about inconsistency.
+      </p>
+
+      <div class="box">
+        <h2>Try it with your own script</h2>
+        <p>
+          Voice Maker runs in your browser with your own Gemini API key. Thirty voices, Hindi and Hinglish
+          auto-detect, and a 24 kHz WAV download. No account, no upload, no watermark.
+        </p>
+        <p><a class="cta" href="/">Generate a Hinglish voiceover →</a></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Does Gemini TTS understand Hinglish?</summary>
+        <p>
+          Yes. The model is multilingual and handles mid-sentence switching. Quality is best when the script is
+          consistently spelled and sentences are short.
+        </p>
+      </details>
+      <details>
+        <summary>Should I write Hindi in Devanagari or Roman letters?</summary>
+        <p>
+          Both work. Devanagari gives more predictable pronunciation; Romanised Hindi is faster to write and
+          usually reads naturally if spelling is consistent.
+        </p>
+      </details>
+      <details>
+        <summary>Can I get an Indian English accent with an English script?</summary>
+        <p>
+          Yes. Set the accent to Indian English and pin the language to English (India). That keeps the script
+          in English while the delivery matches Indian listeners.
+        </p>
+      </details>
+      <details>
+        <summary>Is the audio free to use?</summary>
+        <p>
+          The generator is free; usage is billed to your own Google Gemini API key, which has a free tier.
+          Commercial use depends on Google's Gemini API terms.
+        </p>
+      </details>
+
+      <footer>
+        <a href="/">Voice Maker</a>
+        <a href="/gemini-tts-voices">Gemini TTS voices</a>
+        <a href="/free-text-to-speech-wav-download">Text to speech WAV download</a>
+        <span>Updated 3 December 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>

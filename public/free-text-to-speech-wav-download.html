@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free Text to Speech WAV Download — No Signup, No Watermark</title>
+    <meta
+      name="description"
+      content="Generate text to speech and download a 24 kHz WAV file free, with no signup and no watermark. What WAV gives you over MP3, and how to use the file in Premiere, CapCut or Audacity."
+    />
+    <link rel="canonical" href="https://gemini-voice-maker.vercel.app/free-text-to-speech-wav-download" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Free Text to Speech WAV Download — No Signup, No Watermark" />
+    <meta
+      property="og:description"
+      content="Why a WAV export beats an MP3 for video editing, what the file actually contains, and how to get one free."
+    />
+    <meta property="og:url" content="https://gemini-voice-maker.vercel.app/free-text-to-speech-wav-download" />
+    <meta property="og:image" content="https://gemini-voice-maker.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg: #faf7f0;
+        --fg: #2b2520;
+        --muted: #6b6259;
+        --line: #e4ddd2;
+        --card: #fffdf9;
+        --brand: #e8451c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--brand); }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px 70px; }
+      header.bar { border-bottom: 1px solid var(--line); background: var(--bg); }
+      .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+      .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; text-decoration: none; color: var(--fg); font-size: 17px; }
+      .brand b { color: var(--brand); font-style: italic; }
+      .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--brand); display: inline-flex; align-items: center; justify-content: center; gap: 2px; }
+      .mark i { display: block; width: 3px; border-radius: 2px; background: #fff8f2; }
+      .mark i:nth-child(1) { height: 7px; }
+      .mark i:nth-child(2) { height: 13px; }
+      .mark i:nth-child(3) { height: 17px; }
+      .mark i:nth-child(4) { height: 9px; }
+      .cta { display: inline-flex; align-items: center; gap: 7px; background: var(--brand); color: #fff8f2; text-decoration: none; padding: 9px 15px; border-radius: 9px; font-size: 14px; font-weight: 600; }
+      .cta:hover { background: #c93a14; }
+      h1 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 34px 0 14px; }
+      h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(22px, 3.4vw, 28px); letter-spacing: -0.01em; margin: 40px 0 10px; }
+      h3 { font-size: 17px; margin: 24px 0 6px; }
+      p { margin: 0 0 14px; }
+      .lede { font-size: 18px; color: var(--muted); }
+      .eyebrow { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand); margin: 30px 0 0; }
+      .note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: 8px; padding: 14px 16px; margin: 18px 0; }
+      .note p:last-child { margin: 0; }
+      table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 14.5px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: #f4efe6; }
+      tr:last-child td { border-bottom: 0; }
+      ul, ol { padding-left: 20px; }
+      li { margin-bottom: 6px; }
+      details { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin-bottom: 8px; }
+      summary { cursor: pointer; font-weight: 600; }
+      details p { margin: 8px 0 0; color: var(--muted); }
+      .box { margin: 34px 0; padding: 22px; border-radius: 14px; background: #fff4ee; border: 1px solid #f3c9b8; }
+      .box h2 { margin-top: 0; }
+      footer { border-top: 1px solid var(--line); margin-top: 50px; padding-top: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--brand); }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Free Text to Speech WAV Download (No Signup, No Watermark)",
+        "description": "How to generate text to speech and download a 24 kHz WAV file for free, and when a WAV beats an MP3 in a video editor.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "mainEntityOfPage": "https://gemini-voice-maker.vercel.app/free-text-to-speech-wav-download",
+        "author": { "@type": "Organization", "name": "Voice Maker" },
+        "publisher": { "@type": "Organization", "name": "Voice Maker" }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/"><span class="mark"><i></i><i></i><i></i><i></i></span>Voice<b>Maker</b></a>
+        <a class="cta" href="/">Open the generator</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="eyebrow">Guide</p>
+      <h1>Free text to speech with WAV download</h1>
+      <p class="lede">
+        Most free text-to-speech sites hand you an MP3, a watermark, or a download button that turns into a
+        signup form. This page explains what you actually want in the file, and how to get a clean WAV without
+        an account.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>The file you get:</strong> 24 kHz, 16-bit, mono WAV — the same format Gemini TTS returns,
+          wrapped in a standard WAV header. It opens in every editor and needs no conversion.
+        </p>
+      </div>
+
+      <h2>Why a WAV instead of an MP3?</h2>
+      <p>
+        MP3 throws away audio information to make the file small. That is a good trade for a podcast you are
+        publishing directly, and a bad trade for anything that will be edited, mixed or re-encoded.
+      </p>
+      <ul>
+        <li><strong>No generation loss.</strong> Every export from an MP3 re-encodes it. A WAV stays identical.</li>
+        <li><strong>Sample-accurate editing.</strong> Cutting an MP3 can leave a tiny gap or click at the edit point; a WAV cuts cleanly.</li>
+        <li><strong>Better level control.</strong> Compressors and limiters behave predictably on uncompressed audio.</li>
+        <li><strong>No licence baggage.</strong> WAV is a plain container; you are not shipping an encoder's artefacts.</li>
+      </ul>
+      <p>
+        For a 60-second voiceover the difference in size is small: a 24 kHz mono WAV is roughly 2.9 MB per
+        minute, against about 1 MB for a 128 kbps MP3. You can always compress at the end, once.
+      </p>
+
+      <h2>WAV vs MP3 for voiceover work</h2>
+      <table>
+        <thead>
+          <tr><th></th><th>WAV (24 kHz mono)</th><th>MP3 (128 kbps)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Quality</td><td>Lossless capture of the model output</td><td>Lossy, artefacts around sibilance</td></tr>
+          <tr><td>Size</td><td>~2.9 MB per minute</td><td>~1 MB per minute</td></tr>
+          <tr><td>Editing</td><td>Clean cuts, safe to re-export</td><td>Degrades on repeated exports</td></tr>
+          <tr><td>Best for</td><td>Video editing, mixing, archiving</td><td>Sharing, messaging, quick previews</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How to download a WAV in three steps</h2>
+      <ol>
+        <li>Open <a href="/">Voice Maker</a> and paste your script.</li>
+        <li>Choose a voice and press <strong>Generate voice</strong>. A short script takes about 30 seconds.</li>
+        <li>When the player appears, press <strong>Download WAV</strong>. The file is named after the voice you picked.</li>
+      </ol>
+      <p>
+        Long scripts are split into sentence-safe chunks, generated in parallel and stitched back into one
+        file, so a five-minute narration still arrives as a single download.
+      </p>
+
+      <h2>Where the file works</h2>
+      <ul>
+        <li><strong>Premiere Pro</strong> — drag the WAV onto the timeline; no conforming needed.</li>
+        <li><strong>CapCut</strong> — import as audio, then trim. CapCut handles 24 kHz mono without complaint.</li>
+        <li><strong>DaVinci Resolve</strong> — drop it in the timeline and normalise to about -16 LUFS for web.</li>
+        <li><strong>Audacity</strong> — use it for noise shaping, de-essing or a final loudness pass.</li>
+        <li><strong>After Effects</strong> — pair the audio with text layers; the waveform preview is accurate.</li>
+      </ul>
+
+      <h2>Common problems and fixes</h2>
+      <h3>The audio sounds quiet next to music</h3>
+      <p>
+        Normalise the voiceover to -16 LUFS for YouTube or -14 LUFS for Spotify-style platforms, then set music
+        roughly 18 dB below the voice.
+      </p>
+      <h3>Sentences run together</h3>
+      <p>
+        Add a full stop where you want a pause. The model follows punctuation more reliably than line breaks.
+      </p>
+      <h3>A name is pronounced wrong</h3>
+      <p>
+        Respell it phonetically in the script, generate again, and keep the rest of the text identical so the
+        delivery stays consistent.
+      </p>
+
+      <div class="box">
+        <h2>Generate your WAV now</h2>
+        <p>
+          Thirty Gemini voices, purpose and accent controls, Hindi and Hinglish support. Runs in your browser
+          with your own API key — no account, no upload, no watermark.
+        </p>
+        <p><a class="cta" href="/">Download a WAV →</a></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Is the WAV download really free?</summary>
+        <p>
+          The app is free and has no signup. Generation is billed to your own Google Gemini API key, and Gemini
+          TTS includes a free tier that covers typical short voiceovers.
+        </p>
+      </details>
+      <details>
+        <summary>Is there a watermark or a duration limit?</summary>
+        <p>
+          No watermark and no fixed duration limit. Very long scripts are split into chunks and stitched, which
+          keeps each request inside the model's limits.
+        </p>
+      </details>
+      <details>
+        <summary>Can I convert the WAV to MP3 later?</summary>
+        <p>
+          Yes. Export from your editor, or use any converter. Compressing once at the end avoids the quality
+          loss of repeated MP3 exports.
+        </p>
+      </details>
+      <details>
+        <summary>Why 24 kHz and not 44.1 kHz?</summary>
+        <p>
+          24 kHz is what the Gemini TTS model returns. Upsampling to 44.1 kHz would add no detail, only a
+          larger file.
+        </p>
+      </details>
+
+      <footer>
+        <a href="/">Voice Maker</a>
+        <a href="/gemini-tts-voices">Gemini TTS voices</a>
+        <a href="/hinglish-text-to-speech">Hinglish text to speech</a>
+        <span>Updated 3 December 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>
