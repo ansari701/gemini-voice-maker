@@ -12,7 +12,6 @@
     { "source": "/hinglish-text-to-speech", "destination": "/hinglish-text-to-speech.html" },
     { "source": "/youtube-shorts-voiceover", "destination": "/youtube-shorts-voiceover.html" },
     { "source": "/free-text-to-speech-wav-download", "destination": "/free-text-to-speech-wav-download.html" },
-    { "source": "/blog/browser-only-gemini-tts", "destination": "/blog/browser-only-gemini-tts.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/privacy", "destination": "/privacy.html" }
   ],
