@@ -4,6 +4,7 @@ subtitle: "Why I skipped the server entirely, how the audio stitching works, and
 slug: browser-only-gemini-tts-app
 tags: gemini, ai, typescript, webdev
 coverImage: https://text2voice-ai.vercel.app/og-image.png
+canonical: https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts
 ---
 
 Most "AI voice generator" sites are a thin form in front of a server that holds the API key. That design has three costs: you have to trust the operator with your key, you have to pay for someone's GPU margin, and the operator has to store your scripts.

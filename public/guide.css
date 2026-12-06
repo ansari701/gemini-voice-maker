@@ -109,6 +109,15 @@ td code, p code, li code {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.88em; background: #f1ebe0; padding: 1px 5px; border-radius: 4px;
 }
+pre {
+  background: #241f1a; color: #f4efe6; border-radius: 10px;
+  padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.55;
+  margin: 0 0 16px;
+}
+pre code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  background: none; padding: 0; color: inherit; font-size: inherit;
+}
 
 details {
   background: var(--card); border: 1px solid var(--line);

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building a Browser-Only Gemini TTS App (No Backend, No Signup)</title>
+    <meta
+      name="description"
+      content="How a static Vite app talks to Gemini TTS directly: the request shape, WAV stitching, sentence-safe chunking, key handling and the Vercel rewrite gotcha that broke Search Console verification."
+    />
+    <link rel="canonical" href="https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Voice Maker" />
+    <meta property="og:title" content="Building a Browser-Only Gemini TTS App" />
+    <meta
+      property="og:description"
+      content="No backend, no database, 30 voices. The request shape, the WAV header, sentence-safe chunking and the one Vercel setting that cost an afternoon."
+    />
+    <meta property="og:url" content="https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts" />
+    <meta property="og:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Building a Browser-Only Gemini TTS App" />
+    <meta name="twitter:description" content="No backend, no key on a server, 30 voices — and the Vercel redirect that broke verification." />
+    <meta name="twitter:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts#article",
+            "headline": "Building a browser-only Gemini TTS app: no backend, no signup, 30 voices",
+            "description": "How a static Vite app calls Gemini TTS directly, stitches PCM into WAV, chunks scripts at sentence boundaries, and handles keys without a server.",
+            "inLanguage": "en",
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "author": { "@id": "https://text2voice-ai.vercel.app/#org" },
+            "publisher": { "@id": "https://text2voice-ai.vercel.app/#org" },
+            "mainEntityOfPage": "https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts",
+            "keywords": ["Gemini TTS", "text to speech", "Vite", "TypeScript", "serverless"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Voice Maker", "item": "https://text2voice-ai.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts" },
+              { "@type": "ListItem", "position": 3, "name": "Browser-only Gemini TTS", "item": "https://text2voice-ai.vercel.app/blog/browser-only-gemini-tts" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="mark"><i></i><i></i><i></i><i></i></span>
+          Voice<b>Maker</b>
+        </a>
+        <a class="cta" href="/">Open the generator</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Voice Maker</a> › <span>Blog</span>
+      </nav>
+
+      <p class="eyebrow">Build note</p>
+      <h1>Building a browser-only Gemini TTS app</h1>
+      <p class="meta">6 December 2026 · 8 min read</p>
+      <p class="lede">
+        Most AI voice generator sites are a form in front of a server that holds the API key. That design has
+        three costs: you have to trust the operator with your key, you pay someone's GPU margin, and the
+        operator stores your scripts. <a href="/">Voice Maker</a> has none of them — it is a static Vite app
+        with no backend, no database and no account system. Here is how it works, and what was annoying about
+        it.
+      </p>
+
+      <h2>The request is smaller than you think</h2>
+      <p>
+        Gemini TTS is a normal <code>generateContent</code> call with two additions: ask for an audio
+        modality, and name a voice.
+      </p>
+      <pre><code>const res = await fetch(
+  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: script }] }],
+      generationConfig: {
+        responseModalities: ["AUDIO"],
+        speechConfig: {
+          voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+        },
+      },
+    }),
+  }
+);</code></pre>
+      <p>
+        What comes back is base64 audio in <code>candidates[0].content.parts[0].inlineData.data</code>, with a
+        MIME type like <code>audio/L16;rate=24000</code>. That is the whole integration.
+      </p>
+      <p>
+        The model returns headerless 24 kHz signed 16-bit PCM — a great default for speech and a terrible one
+        for editors. So the client wraps it in a 44-byte RIFF header and hands back a <code>.wav</code>:
+      </p>
+      <pre><code>function toWav(pcm: Uint8Array, sampleRate = 24000, channels = 1): Blob {
+  const header = new ArrayBuffer(44);
+  const view = new DataView(header);
+  const write = (offset: number, text: string) =&gt; {
+    for (let i = 0; i &lt; text.length; i++) {
+      view.setUint8(offset + i, text.charCodeAt(i));
+    }
+  };
+
+  write(0, "RIFF");
+  view.setUint32(4, 36 + pcm.length, true);              // size - 8
+  write(8, "WAVE");
+  write(12, "fmt ");
+  view.setUint32(16, 16, true);                           // PCM chunk size
+  view.setUint16(20, 1, true);                            // format: PCM
+  view.setUint16(22, channels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * channels * 2, true);    // byte rate
+  view.setUint16(32, channels * 2, true);                 // block align
+  view.setUint16(34, 16, true);                           // bits per sample
+  write(36, "data");
+  view.setUint32(40, pcm.length, true);
+
+  return new Blob([header, pcm], { type: "audio/wav" });
+}</code></pre>
+      <p>
+        Two details matter. <code>setUint32(4, ...)</code> must be the total file size minus eight, and every
+        multi-byte field is little-endian. Get either wrong and the file plays in VLC but not in Premiere.
+      </p>
+
+      <h2>Chunking without cutting words in half</h2>
+      <p>
+        A single request has a text limit, so long scripts need splitting. Splitting by character count is the
+        obvious approach and the wrong one — you get a chunk that ends mid-word and an audible click.
+      </p>
+      <ol>
+        <li>Scan for sentence boundaries: <code>.</code>, <code>!</code>, <code>?</code>, the Devanagari danda <code>।</code>, and blank lines.</li>
+        <li>Greedily pack sentences into chunks under 1,200 characters.</li>
+        <li>If one sentence is longer than the limit, fall back to clause boundaries, then words.</li>
+        <li>Generate with concurrency 3 and concatenate the PCM buffers in order.</li>
+      </ol>
+      <p>
+        Concurrency 3 is deliberate. Higher and you collect 429s on the free tier; lower and a ten-minute
+        narration takes ten minutes to render. Completed chunks are kept, so a rate limit mid-job is
+        retryable instead of fatal.
+      </p>
+      <p>
+        The danda in that list is not a detail. Hindi scripts do not use periods, and a splitter that only
+        knows <code>.</code> treats an entire Hindi paragraph as one unbreakable sentence.
+      </p>
+
+      <h2>The key problem</h2>
+      <p>
+        There is no way to hide an API key in a purely client-side app — anyone can open DevTools. So the
+        honest design is not "we protect your key", it is "we never receive it".
+      </p>
+      <ul>
+        <li>The key is stored in <code>localStorage</code> under one namespaced entry.</li>
+        <li>It is sent only to <code>generativelanguage.googleapis.com</code>, from the browser.</li>
+        <li>No request goes to the site's own origin except for static files.</li>
+        <li>Remove-key deletes the entry; clearing site data does the same.</li>
+      </ul>
+      <p>
+        This is why the app is free and why there is no billing: usage is billed to the user's own Google
+        project. Gemini TTS has a free tier, and paid rates for
+        <code>gemini-2.5-flash-preview-tts</code> are around $10 per million audio output tokens — cents for
+        a few thousand words. <a href="/gemini-tts">More on Gemini TTS pricing and models</a>.
+      </p>
+      <p>
+        The trade-off is real: someone without a Google account cannot use it. That is a product decision, not
+        an oversight.
+      </p>
+
+      <h2>The Vercel gotcha that cost an afternoon</h2>
+      <p>
+        I wanted clean URLs, so I enabled <code>cleanUrls: true</code>. Everything worked. Then Google Search
+        Console verification failed: the verification file lived at
+        <code>/googlef173d52f606d3206.html</code> and <code>cleanUrls</code> answered with a
+        <strong>308 redirect</strong> to <code>/googlef173d52f606d3206</code>. Google's verifier does not
+        follow that redirect.
+      </p>
+      <p>The fix was to drop <code>cleanUrls</code> and declare explicit rewrites:</p>
+      <pre><code>{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/gemini-tts", "destination": "/gemini-tts.html" },
+    { "source": "/about", "destination": "/about.html" }
+  ]
+}</code></pre>
+      <p>
+        Rewrites serve the file with a 200 and leave the <code>.html</code> path alone. If your Vite site on
+        Vercel says a verification file exists but cannot be found, check the redirect before anything else.
+      </p>
+
+      <h2>What I would do differently</h2>
+      <ul>
+        <li>
+          <strong>Write for the ear, not the page.</strong> The biggest quality jump was not a model upgrade;
+          it was breaking paragraphs into lines. TTS inserts pauses at breaks, and a wall of text reads as one
+          flat block.
+        </li>
+        <li>
+          <strong>Pin the language for Devanagari.</strong> Auto-detect works, but pinning Hindi removes a
+          guess when the whole script is in one script.
+        </li>
+        <li>
+          <strong>Spell out numbers.</strong> <code>₹2,500</code> may be read in English or Hindi.
+          <em>ढाई हज़ार रुपये</em> never is. See <a href="/hindi-text-to-speech">the Hindi guide</a>.
+        </li>
+        <li>
+          <strong>Ship the static pages first.</strong> The app is client-rendered; the guides are plain HTML.
+          The HTML pages are what actually rank, and they were a weekend of writing.
+        </li>
+      </ul>
+
+      <h2>Try it</h2>
+      <p>
+        The app is at <a href="/">text2voice-ai.vercel.app</a> — 30 Gemini voices, WAV download, no account.
+        If you want the reference material instead of the tool:
+      </p>
+      <div class="rel">
+        <a href="/gemini-tts-voices">All 30 Gemini TTS voices <span>Gender, style and which one to pick</span></a>
+        <a href="/gemini-tts-api-key">Free Gemini API key <span>Setup plus 400, 403, 404 and 429 fixes</span></a>
+        <a href="/gemini-tts">What Gemini TTS is <span>Models, pricing, limitations</span></a>
+        <a href="/youtube-shorts-voiceover">Shorts voiceover workflow <span>Word counts and loudness</span></a>
+      </div>
+      <p>
+        Source: <a href="https://github.com/ansari701/gemini-voice-maker" rel="noopener" target="_blank">github.com/ansari701/gemini-voice-maker</a>.
+      </p>
+
+      <div class="authorbox">
+        <div>
+          <strong>Voice Maker</strong>
+          <p>
+            Independent, browser-only front end for Gemini TTS. The <a href="/about">about page</a> covers what
+            it will and will not do.
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">Voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <p>Voice Maker · powered by Gemini TTS · updated 6 December 2026</p>
+      </footer>
+    </main>
+  </body>
+</html>
