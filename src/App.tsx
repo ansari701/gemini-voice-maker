@@ -8,6 +8,7 @@ import {
   EyeOff,
   ExternalLink,
   FileText,
+  Info,
   KeyRound,
   Loader2,
   Mic,
@@ -27,6 +28,7 @@ import {
 import { geminiTts, type ProgressInfo } from "./lib/geminiTts";
 import { voiceCatalog, type VoiceGender } from "./lib/voiceCatalog";
 import { useBrowserSpeech } from "./lib/useBrowserSpeech";
+import { loadSampleIndex, sampleSrc, type SampleEntry } from "./lib/voiceSamples";
 import { pdfText } from "./lib/pdfText";
 
 const SAMPLE =
@@ -62,6 +64,10 @@ const FAQ: Array<{ q: string; a: string }> = [
   {
     q: "Is my API key safe?",
     a: "The key never touches our servers because there are no servers. It stays in this browser's local storage and goes directly to Google's Gemini endpoint. You can remove it any time.",
+  },
+  {
+    q: "Can I download audio made with the on-device voices?",
+    a: "No. On-device voices are spoken by your browser's own speech engine, and that audio never passes through the page, so there is no file to save. Switch the engine to Gemini TTS if you need a downloadable WAV.",
   },
   {
     q: "Can I use the generated audio commercially?",
@@ -667,8 +673,24 @@ export default function App() {
                       </p>
                     )}
                     <p className="help">
-                      Instant and free. Uses the voices already installed in your browser — no key and no download.
+                      Instant and free. Uses the voices already installed in your browser — no key needed.
                     </p>
+                    <div className="deviceNote">
+                      <Info size={15} className="deviceNoteIcon" />
+                      <div>
+                        <p>
+                          On-device audio is spoken by your browser, not by this page. The browser never exposes
+                          that audio, so there is no file to download.
+                        </p>
+                        <p>
+                          Need a WAV?{" "}
+                          <button type="button" className="inlineLink" onClick={() => setEngine("gemini")}>
+                            Switch to Gemini TTS
+                          </button>{" "}
+                          — it exports a 24 kHz WAV.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 )}
 
@@ -824,8 +846,8 @@ export default function App() {
             <h2 className="seoTitle">All 30 Gemini TTS voices</h2>
             <p className="seoText">
               Gemini ships 30 prebuilt voices: 15 female and 15 male. Each one has a different texture, from
-              firm and informative to breezy and excitable. Hover a name in the picker above to hear how it is
-              described, or start with these common choices.
+              firm and informative to breezy and excitable. Press the play button on any voice in the picker
+              above to hear a two-second sample — no API key needed.
             </p>
             <ul className="seoVoiceList">
               {voiceCatalog.voices.map((item) => (
@@ -930,6 +952,45 @@ export default function App() {
 function VoicePicker({ value, onChange }: { value: string; onChange: (name: string) => void }) {
   const [query, setQuery] = useState("");
   const [gender, setGender] = useState<"all" | VoiceGender>("all");
+  const [samples, setSamples] = useState<Map<string, SampleEntry> | null>(null);
+  const [previewing, setPreviewing] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void loadSampleIndex().then((map) => {
+      if (alive) setSamples(map);
+    });
+    return () => {
+      alive = false;
+      audioRef.current?.pause();
+      audioRef.current = null;
+    };
+  }, []);
+
+  const stopPreview = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    setPreviewing(null);
+  };
+
+  const togglePreview = (entry: SampleEntry) => {
+    if (previewing === entry.name) {
+      stopPreview();
+      return;
+    }
+    stopPreview();
+    const audio = new Audio(sampleSrc(entry));
+    audio.preload = "auto";
+    audioRef.current = audio;
+    setPreviewing(entry.name);
+    const clear = () => setPreviewing((current) => (current === entry.name ? null : current));
+    audio.onended = clear;
+    audio.onerror = clear;
+    void audio.play().catch(clear);
+  };
 
   const counts = useMemo(
     () => ({
@@ -985,24 +1046,40 @@ function VoicePicker({ value, onChange }: { value: string; onChange: (name: stri
       <div className="voiceGrid" role="radiogroup" aria-label="Gemini voice">
         {filtered.map((item) => {
           const selected = item.name === value;
+          const sample = samples?.get(item.name);
           return (
-            <button
-              key={item.name}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => onChange(item.name)}
-              className={"voiceChip" + (selected ? " selectedChip" : "")}
-            >
-              <span className="voiceName">{item.name}</span>
-              <span className="voiceTag">
-                <span className="gender">{item.gender}</span> · {item.tag}
-              </span>
-            </button>
+            <div key={item.name} className="voiceCell">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => onChange(item.name)}
+                className={"voiceChip" + (selected ? " selectedChip" : "")}
+              >
+                <span className="voiceName">{item.name}</span>
+                <span className="voiceTag">
+                  <span className="gender">{item.gender}</span> · {item.tag}
+                </span>
+              </button>
+              {sample ? (
+                <button
+                  type="button"
+                  className={"chipPlay" + (previewing === item.name ? " chipPlayActive" : "")}
+                  onClick={() => togglePreview(sample)}
+                  aria-label={(previewing === item.name ? "Stop " : "Play ") + item.name + " sample"}
+                  title="Hear a 2-second sample"
+                >
+                  {previewing === item.name ? <Square size={10} /> : <Play size={10} />}
+                </button>
+              ) : null}
+            </div>
           );
         })}
         {filtered.length === 0 ? <p className="empty">No voice matches that.</p> : null}
       </div>
+      {samples && samples.size > 0 ? (
+        <p className="voiceHint">Tap ▶ on any voice to hear a 2-second sample. No key needed.</p>
+      ) : null}
     </div>
   );
 }

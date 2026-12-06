@@ -93,6 +93,16 @@ Create a free key at [aistudio.google.com/apikey](https://aistudio.google.com/ap
 
 The key is saved per browser and per domain. If you move from a preview URL to a custom domain, paste the key once on the new domain.
 
+## Preview samples
+
+The voice picker plays a two-second sample for each voice without asking the visitor for a key. Those samples are static files, generated once:
+
+```bash
+node scripts/generate-samples.mjs <GEMINI_API_KEY>
+```
+
+It writes `public/samples/<voice>.wav` plus `public/samples/index.json`, which the picker reads. Existing files are skipped, so re-running only fills gaps (add `--force` to rebuild all 30). Until `index.json` exists the play buttons simply do not render.
+
 ## Notes
 
 - TTS request: `POST https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent?key=...`

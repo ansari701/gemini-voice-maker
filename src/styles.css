@@ -1013,6 +1013,82 @@ a {
   scrollbar-color: var(--border) transparent;
 }
 
+.voiceCell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.voiceCell .voiceChip {
+  flex: 1;
+  min-width: 0;
+  padding-right: 34px;
+}
+
+.chipPlay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: border-color var(--animation-duration-fast) ease, color var(--animation-duration-fast) ease,
+    background var(--animation-duration-fast) ease;
+}
+
+.chipPlay:hover,
+.chipPlayActive {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.deviceNote {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+.deviceNoteIcon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--primary);
+}
+
+.deviceNote p {
+  margin: 0 0 6px;
+}
+
+.deviceNote p:last-child {
+  margin: 0;
+}
+
+.inlineLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
 .voiceChip {
   display: flex;
   flex-direction: column;
