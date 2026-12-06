@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini TTS: How to Use Google's Text-to-Speech Free (2026)</title>
+    <meta
+      name="description"
+      content="Gemini TTS is Google's text-to-speech API: 30 prebuilt voices, natural-language style control and a free tier. See which models do TTS, what it costs, and how to use it without signup."
+    />
+    <link rel="canonical" href="https://text2voice-ai.vercel.app/gemini-tts" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Voice Maker" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Gemini TTS: How to Use Google's Text-to-Speech Free" />
+    <meta
+      property="og:description"
+      content="What Gemini TTS is, which models generate speech, what it costs, and how to get a WAV without an account."
+    />
+    <meta property="og:url" content="https://text2voice-ai.vercel.app/gemini-tts" />
+    <meta property="og:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gemini TTS: How to Use Google's Text-to-Speech Free" />
+    <meta
+      name="twitter:description"
+      content="30 prebuilt voices, style control and a free tier — a practical guide to Gemini TTS."
+    />
+    <meta name="twitter:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://text2voice-ai.vercel.app/gemini-tts#article",
+            "headline": "Gemini TTS: How to Use Google's Text-to-Speech Free",
+            "description": "A practical guide to Gemini TTS: the models that generate speech, the 30 prebuilt voices, style control, pricing and output format.",
+            "inLanguage": "en",
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "mainEntityOfPage": "https://text2voice-ai.vercel.app/gemini-tts",
+            "author": { "@id": "https://text2voice-ai.vercel.app/#app" },
+            "publisher": { "@id": "https://text2voice-ai.vercel.app/#app" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Voice Maker", "item": "https://text2voice-ai.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Gemini TTS", "item": "https://text2voice-ai.vercel.app/gemini-tts" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Gemini TTS free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "There is a free tier. Input and audio output are billed at zero on the free tier, subject to per-minute rate limits. Paid usage for gemini-2.5-flash-preview-tts is about $0.50 per million input text tokens and $10 per million audio output tokens."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many voices does Gemini TTS have?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Thirty prebuilt studio voices, 15 female and 15 male. Newer models also expose an extended voice library with hundreds of additional voices, plus voice design and voice replication."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Gemini TTS work for Hindi and Hinglish?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Hindi is a supported language, and the models detect the input language automatically, so a mixed Hindi-English script is read as written. You can also pin Hindi or English (India) for consistent delivery."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use Gemini TTS without an account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You still need a Google AI Studio API key, which is free, but there is no separate signup for the tool itself. Voice Maker runs entirely in the browser and keeps the key in local storage."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="mark"><i></i><i></i><i></i><i></i></span>
+          Voice<b>Maker</b>
+        </a>
+        <a class="cta" href="/">Open the generator</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Voice Maker</a> › <span>Gemini TTS</span>
+      </nav>
+
+      <p class="eyebrow">Guide</p>
+      <h1>Gemini TTS: Google's text-to-speech, explained</h1>
+      <p class="meta">Updated 6 December 2026 · 7 min read</p>
+      <p class="lede">
+        Gemini TTS is the text-to-speech family inside Google's Gemini API. It reads a written script out
+        loud with 30 prebuilt voices, and — unlike older engines with slider controls — you direct the
+        performance in plain language: "calmly", "like a documentary narrator", "in an Indian English
+        accent".
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Short version:</strong> if you want audio, not documentation, paste your script into
+          <a href="/">Voice Maker</a>, add a free Gemini API key and download a 24 kHz WAV. If you want to
+          understand what you are using, read on.
+        </p>
+      </div>
+
+      <div class="toc">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#what">What Gemini TTS actually is</a></li>
+          <li><a href="#models">Which models generate speech</a></li>
+          <li><a href="#voices">The 30 voices and how style control works</a></li>
+          <li><a href="#how">How to use it free, in three steps</a></li>
+          <li><a href="#format">Output format and file types</a></li>
+          <li><a href="#cost">What it costs</a></li>
+          <li><a href="#compare">Gemini TTS vs ElevenLabs vs Cloud TTS</a></li>
+          <li><a href="#limits">Limitations worth knowing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </div>
+
+      <h2 id="what">What Gemini TTS actually is</h2>
+      <p>
+        Three different Google products are often called "text to speech", and mixing them up wastes time:
+      </p>
+      <ul>
+        <li>
+          <strong>Gemini TTS</strong> — speech generation through the Gemini API
+          (<code>generativelanguage.googleapis.com</code>). Made for exact recitation of a script with
+          controllable style. This is what Voice Maker uses.
+        </li>
+        <li>
+          <strong>Live API native audio</strong> — the conversational model behind real-time voice agents.
+          It improvises, which is the opposite of what you want for a voiceover.
+        </li>
+        <li>
+          <strong>Cloud Text-to-Speech</strong> — the older, separate Google Cloud product with
+          <code>WaveNet</code> and <code>Neural2</code> voices. Different pricing, different API, different
+          voice list.
+        </li>
+      </ul>
+      <p>
+        Gemini TTS accepts text only and returns audio only. It is designed for audiobooks, podcasts,
+        narration and advertising, where the words must be read exactly as written.
+      </p>
+
+      <h2 id="models">Which models generate speech</h2>
+      <p>
+        TTS is a capability, not a single model. A Gemini model either supports speech generation or it does
+        not, and the generation-specific models are the ones that do:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Best for</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>gemini-3.8-flash-tts</code></td>
+            <td>Studio-grade narration, acting, long-form</td>
+            <td>Highest fidelity, 130+ languages, voice design and replication</td>
+          </tr>
+          <tr>
+            <td><code>gemini-3.8-flash-lite-tts</code></td>
+            <td>High-volume bulk generation</td>
+            <td>Cheaper and faster, 100+ languages</td>
+          </tr>
+          <tr>
+            <td><code>gemini-3.1-flash-tts-preview</code></td>
+            <td>Earlier preview workloads</td>
+            <td>Still available, superseded by 3.8</td>
+          </tr>
+          <tr>
+            <td><code>gemini-2.5-pro-preview-tts</code></td>
+            <td>Richer delivery on 2.5</td>
+            <td>Slower than Flash, same 30 voices</td>
+          </tr>
+          <tr>
+            <td><code>gemini-2.5-flash-preview-tts</code></td>
+            <td>Speed and cost</td>
+            <td>The default in Voice Maker; a short clip renders in about 30 seconds</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Model availability depends on your API key and region. If a model returns a 404, your key does not
+        have it yet — switch to another TTS model rather than assuming your code is wrong.
+      </p>
+
+      <h2 id="voices">The 30 voices and how style control works</h2>
+      <p>
+        Every TTS model ships the same 30 prebuilt voices, split evenly between female and male, each with a
+        default character: Kore is firm, Puck is upbeat, Charon is informative, Zephyr is bright, Fenrir is
+        excitable, and so on. The names come from moons and asteroids, not from people, so there is no real
+        person attached to any of them.
+      </p>
+      <p>
+        Style is separate from the voice. In older releases you embedded directions in the prompt text; in
+        current models the reliable pattern is a fixed voice plus a short direction, either as turn-level
+        metadata or as inline tags such as <code>&lt;short pause&gt;</code> and <code>&lt;sigh&gt;</code>. A
+        "firm" voice asked to read warmly will sound warm — the label is a starting point, not a limit.
+      </p>
+      <p>
+        The full list, with gender and usual delivery for each voice, is in
+        <a href="/gemini-tts-voices">the complete Gemini TTS voice list</a>.
+      </p>
+
+      <h2 id="how">How to use it free, in three steps</h2>
+      <ol>
+        <li>
+          <strong>Get a Gemini API key.</strong> Open Google AI Studio, create a key and copy it. The key is
+          free and the TTS free tier does not require a card. Steps and screenshots-free instructions are in
+          <a href="/gemini-tts-api-key">the API key walkthrough</a>.
+        </li>
+        <li>
+          <strong>Paste your script.</strong> Open <a href="/">Voice Maker</a>, paste the text and pick a
+          voice. You can set purpose, expression, accent and language — or leave everything on auto and let
+          the model detect the language.
+        </li>
+        <li>
+          <strong>Download the WAV.</strong> Long scripts are split into sentence-safe chunks, generated in
+          parallel and stitched back into a single file, so a ten-minute narration still arrives as one WAV
+          instead of twenty fragments.
+        </li>
+      </ol>
+      <p>
+        If you would rather write code, the request shape is a normal Gemini call: send the text, set the
+        voice in the generation config, and decode the base64 audio that comes back. Unary requests return a
+        complete WAV on the newest models; earlier previews return headerless 24 kHz PCM that you have to
+        wrap in a RIFF header yourself.
+      </p>
+
+      <h2 id="format">Output format and file types</h2>
+      <table>
+        <thead>
+          <tr><th>Format</th><th>What it is</th><th>When to use it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>audio/wav</code></td>
+            <td>24 kHz, 16-bit, mono PCM with a RIFF header</td>
+            <td>Editing in Premiere, Resolve, Audacity, CapCut</td>
+          </tr>
+          <tr>
+            <td><code>audio/l16</code></td>
+            <td>Headerless 24 kHz 16-bit PCM</td>
+            <td>Streaming, or concatenating chunks yourself</td>
+          </tr>
+          <tr>
+            <td><code>audio/mulaw</code>, <code>audio/alaw</code></td>
+            <td>8 kHz companded telephony audio</td>
+            <td>Phone systems, IVR</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        24 kHz mono is plenty for speech and stays lightweight. If your editor wants 48 kHz, resample at the
+        end rather than upscaling every clip — <a href="/free-text-to-speech-wav-download">the WAV guide</a>
+        covers that workflow.
+      </p>
+
+      <h2 id="cost">What it costs</h2>
+      <p>
+        Gemini TTS has a free tier, which is why Voice Maker can honestly call itself free: the app charges
+        nothing, and short scripts usually consume no billable quota at all. Paid pricing is per token, not
+        per minute. For <code>gemini-2.5-flash-preview-tts</code> the published rates are about
+        <strong>$0.50 per million input text tokens</strong> and
+        <strong>$10 per million audio output tokens</strong>.
+      </p>
+      <p>
+        That sounds abstract, so the practical version: a few thousand words of narration lands in cents, not
+        dollars. The free tier is rate-limited per minute, so if you are generating a long audiobook you will
+        hit the throttle before you hit a bill. Always check
+        <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="nofollow noopener" target="_blank">Google's current pricing page</a>
+        before budgeting — rates and free-tier limits change.
+      </p>
+
+      <h2 id="compare">Gemini TTS vs ElevenLabs vs Google Cloud TTS</h2>
+      <table>
+        <thead>
+          <tr><th></th><th>Gemini TTS</th><th>ElevenLabs</th><th>Google Cloud TTS</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Voice quality</strong></td>
+            <td>Natural, expressive, occasionally uneven on unusual names</td>
+            <td>Best-in-class realism and emotion</td>
+            <td>Clean and consistent, less expressive</td>
+          </tr>
+          <tr>
+            <td><strong>Voices</strong></td>
+            <td>30 prebuilt, plus an extended library on new models</td>
+            <td>Thousands of community and cloned voices</td>
+            <td>Hundreds of WaveNet and Neural2 voices</td>
+          </tr>
+          <tr>
+            <td><strong>Pricing model</strong></td>
+            <td>Per token, free tier available</td>
+            <td>Per character, free monthly allowance</td>
+            <td>Per character, free monthly allowance</td>
+          </tr>
+          <tr>
+            <td><strong>Best fit</strong></td>
+            <td>Developers already using Gemini; cheap bulk narration</td>
+            <td>Character acting, dubbing, marketing</td>
+            <td>Broad language and locale coverage</td>
+          </tr>
+          <tr>
+            <td><strong>Signup needed</strong></td>
+            <td>Google AI Studio key</td>
+            <td>Account required</td>
+            <td>Google Cloud billing account</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The honest summary: ElevenLabs still wins on pure acting, Gemini wins on cost and on being one API
+        call away if you already build with Gemini, and Cloud TTS wins when you need an obscure locale.
+      </p>
+
+      <h2 id="limits">Limitations worth knowing</h2>
+      <ul>
+        <li><strong>Text in, audio out.</strong> No images, no audio inputs, no transcript alignment.</li>
+        <li>
+          <strong>One speaker per request</strong> in the standard single-speaker call. Two-speaker dialogue
+          is supported in one multi-speaker request on current models; more than two means separate calls.
+        </li>
+        <li>
+          <strong>Rate limits bite before cost does.</strong> The free tier is throttled per minute, so long
+          jobs need chunking and retries.
+        </li>
+        <li>
+          <strong>Pronunciation is probabilistic.</strong> Acronyms, brand names and mixed-script text
+          sometimes need a respelling in the script itself.
+        </li>
+        <li>
+          <strong>Voice cloning has rules.</strong> Replication requires consent audio, and custom voices
+          have storage quotas and an expiry window.
+        </li>
+      </ul>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <details>
+        <summary>Is Gemini TTS free?</summary>
+        <p>
+          There is a free tier, and both input and audio output are billed at zero on it, subject to
+          per-minute limits. Paid rates for <code>gemini-2.5-flash-preview-tts</code> are roughly $0.50 per
+          million input text tokens and $10 per million audio output tokens.
+        </p>
+      </details>
+      <details>
+        <summary>How many voices does Gemini TTS have?</summary>
+        <p>
+          Thirty prebuilt studio voices, 15 female and 15 male. Newer models add an extended library with
+          hundreds of voices, plus voice design from a description and replication from a sample.
+        </p>
+      </details>
+      <details>
+        <summary>Does Gemini TTS work for Hindi and Hinglish?</summary>
+        <p>
+          Yes. Hindi is supported and the language is detected automatically, so a mixed Hindi-English
+          script is read as written. See <a href="/hindi-text-to-speech">Hindi text to speech</a> and
+          <a href="/hinglish-text-to-speech">Hinglish text to speech</a> for script-level advice.
+        </p>
+      </details>
+      <details>
+        <summary>Can I use Gemini TTS without an account?</summary>
+        <p>
+          You need a Google AI Studio API key, which is free, but there is no separate signup for the tool.
+          In Voice Maker the key is stored in your browser's local storage and sent only to Google.
+        </p>
+      </details>
+      <details>
+        <summary>Why does my generated audio sound clipped or robotic?</summary>
+        <p>
+          Usually one of three things: the script is over the per-request limit and got cut, the key is
+          hitting a rate limit mid-job, or the style instruction conflicts with the voice. Shorten the
+          chunk, retry, and test the voice with no style instruction first.
+        </p>
+      </details>
+
+      <div class="box">
+        <h2>Try Gemini TTS with your own script</h2>
+        <p>
+          No account, no upload, no watermark. Paste a script, pick one of 30 voices and download a 24 kHz
+          WAV in about half a minute.
+        </p>
+        <p><a class="cta" href="/">Generate a voiceover →</a></p>
+      </div>
+
+      <h2>Keep reading</h2>
+      <div class="rel">
+        <a href="/gemini-tts-voices">All 30 Gemini TTS voices <span>Names, gender and style in one table</span></a>
+        <a href="/gemini-tts-api-key">Get a Gemini API key <span>Free key in two minutes, plus error fixes</span></a>
+        <a href="/hindi-text-to-speech">Hindi text to speech <span>Devanagari, Roman Hindi and voice choice</span></a>
+        <a href="/hinglish-text-to-speech">Hinglish text to speech <span>Making mixed Hindi-English read naturally</span></a>
+        <a href="/youtube-shorts-voiceover">Shorts and Reels voiceover <span>Script length, pacing and voice picks</span></a>
+        <a href="/free-text-to-speech-wav-download">WAV download guide <span>Why WAV, and where it works</span></a>
+      </div>
+
+      <div class="authorbox">
+        <div>
+          <strong>Voice Maker</strong>
+          <p>
+            An independent, browser-only front end for Google Gemini TTS. No account, no server, no upload.
+            The <a href="/about">about page</a> explains how it works and where the limits are.
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">Voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <p>Voice Maker · powered by Gemini TTS · updated 6 December 2026</p>
+      </footer>
+    </main>
+  </body>
+</html>

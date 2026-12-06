@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Voice Maker — A Browser-Only Gemini TTS Front End</title>
+    <meta
+      name="description"
+      content="Voice Maker is an independent, browser-only interface for Google Gemini TTS. No account, no upload, no server. How it works, what it will not do, and how the guides are written."
+    />
+    <link rel="canonical" href="https://text2voice-ai.vercel.app/about" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/guide.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voice Maker" />
+    <meta property="og:title" content="About Voice Maker" />
+    <meta property="og:description" content="An independent, browser-only interface for Google Gemini TTS." />
+    <meta property="og:url" content="https://text2voice-ai.vercel.app/about" />
+    <meta property="og:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": "https://text2voice-ai.vercel.app/about#page",
+            "url": "https://text2voice-ai.vercel.app/about",
+            "name": "About Voice Maker",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://text2voice-ai.vercel.app/#website" },
+            "about": { "@id": "https://text2voice-ai.vercel.app/#app" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://text2voice-ai.vercel.app/#app",
+            "name": "Voice Maker",
+            "url": "https://text2voice-ai.vercel.app/",
+            "description": "An independent, browser-only interface for Google Gemini text-to-speech.",
+            "sameAs": ["https://github.com/ansari701/gemini-voice-maker"],
+            "knowsAbout": ["Gemini TTS", "text to speech", "AI voiceover", "Hindi and Hinglish speech"]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="mark"><i></i><i></i><i></i><i></i></span>
+          Voice<b>Maker</b>
+        </a>
+        <a class="cta" href="/">Open the generator</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Voice Maker</a> › <span>About</span>
+      </nav>
+
+      <p class="eyebrow">About</p>
+      <h1>A thin interface over one very good voice model</h1>
+      <p class="meta">Updated 6 December 2026</p>
+      <p class="lede">
+        Voice Maker is a small, independent web app that turns written text into speech using Google's Gemini
+        TTS models. It exists because the models are excellent and the official entry points are built for
+        developers, not for someone who just wants a voiceover before lunch.
+      </p>
+
+      <h2>What it is</h2>
+      <p>
+        One page, three steps: paste a script, choose a voice, download a WAV. Thirty prebuilt Gemini voices,
+        plus the free voices your browser already has. Purpose, expression, accent and language controls are
+        exposed because those are the controls that actually change the output.
+      </p>
+      <p>
+        It is not a voice marketplace, not a dubbing studio and not a subscription. There is no account, no
+        project dashboard and no export queue.
+      </p>
+
+      <h2>How it works</h2>
+      <p>
+        The app is a static site. It has no backend and no database. When you generate audio, your browser
+        sends the script and your Gemini API key directly to
+        <code>generativelanguage.googleapis.com</code>, receives base64 audio in return, and converts 24 kHz
+        PCM into a WAV locally. Nothing is proxied through a server we operate, because we do not operate
+        one.
+      </p>
+      <ul>
+        <li><strong>Key storage:</strong> <code>localStorage</code>, on your device, clearable at any time.</li>
+        <li><strong>Script storage:</strong> held in memory while the tab is open, not persisted.</li>
+        <li><strong>Analytics:</strong> none. No cookies, no pixels, no session recording.</li>
+        <li><strong>Source:</strong> public on <a href="https://github.com/ansari701/gemini-voice-maker" rel="noopener" target="_blank">GitHub</a>.</li>
+      </ul>
+
+      <h2>What it does not do</h2>
+      <ul>
+        <li>It does not clone voices. Voice replication exists in the Gemini API, but it is not exposed here.</li>
+        <li>It does not store your audio. Once the tab closes, the audio is gone unless you downloaded it.</li>
+        <li>It does not hide that the voice is synthetic. Do not use it to impersonate a real person.</li>
+        <li>It does not guarantee a specific pronunciation. Names and acronyms often need a respelling.</li>
+      </ul>
+
+      <h2>How the guides are written</h2>
+      <p>
+        The reference pages on this site are written from primary sources — Google's Gemini API
+        documentation and the live pricing page — not from other blog posts. Where a number could drift
+        (pricing, free-tier limits, model names), the page says so and links to the source. Claims about how
+        Hindi or Hinglish behaves come from testing scripts through the API, not from marketing copy.
+      </p>
+      <p>
+        If something on a page is outdated or wrong, the repository is public and issues are welcome. Corrections
+        get a visible update date rather than a silent edit.
+      </p>
+
+      <h2>Cost and independence</h2>
+      <p>
+        The app is free and takes no payment. It uses your own Gemini API key, so usage is billed to Google, not
+        to us, and the free tier covers most short scripts. There are no ads and no affiliate links on the
+        generator. This independence is the point: no one is paying us to recommend a voice, a model or an
+        editor.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Bugs and corrections: <a href="https://github.com/ansari701/gemini-voice-maker/issues" rel="noopener" target="_blank">open an issue</a>.
+        Read the <a href="/privacy">privacy page</a> for what is and is not stored.
+      </p>
+
+      <h2>Start here</h2>
+      <div class="rel">
+        <a href="/gemini-tts">Gemini TTS guide <span>Models, pricing and limits</span></a>
+        <a href="/gemini-tts-voices">All 30 voices <span>Names, gender and style</span></a>
+        <a href="/gemini-tts-api-key">Get an API key <span>Free, two minutes</span></a>
+        <a href="/hindi-text-to-speech">Hindi text to speech <span>Devanagari and Roman Hindi</span></a>
+      </div>
+
+      <footer>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">Voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <p>Voice Maker · powered by Gemini TTS · updated 6 December 2026</p>
+      </footer>
+    </main>
+  </body>
+</html>

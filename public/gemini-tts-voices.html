@@ -117,6 +117,41 @@
         "publisher": { "@type": "Organization", "name": "Voice Maker" }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Voice Maker", "item": "https://text2voice-ai.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Gemini TTS", "item": "https://text2voice-ai.vercel.app/gemini-tts" },
+              { "@type": "ListItem", "position": 3, "name": "Gemini TTS voices", "item": "https://text2voice-ai.vercel.app/gemini-tts-voices" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How many voices does Gemini TTS have?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Thirty prebuilt voices: 15 female and 15 male. All of them are multilingual." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I create a custom Gemini voice?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Newer Gemini TTS models support voice design from a text description and voice replication from a consent sample. The 30 prebuilt voices cover most narration, advertising and social use cases without extra setup." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do Gemini voices work for Hindi?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The same 30 voices read Hindi, Hinglish and more than 30 other languages. You can pin the language or let the model auto-detect it." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="bar">
@@ -254,10 +289,19 @@
       </details>
 
       <footer>
-        <a href="/">Voice Maker</a>
-        <a href="/hinglish-text-to-speech">Hinglish text to speech</a>
-        <a href="/free-text-to-speech-wav-download">Text to speech WAV download</a>
-        <span>Updated 3 December 2026</span>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">All 30 voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <span>Updated 6 December 2026</span>
       </footer>
     </main>
   </body>

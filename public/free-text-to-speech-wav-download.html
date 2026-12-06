@@ -91,6 +91,45 @@
         "publisher": { "@type": "Organization", "name": "Voice Maker" }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Voice Maker", "item": "https://text2voice-ai.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Text to speech WAV download", "item": "https://text2voice-ai.vercel.app/free-text-to-speech-wav-download" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is the WAV download really free?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The app is free and has no signup. Generation is billed to your own Google Gemini API key, and Gemini TTS includes a free tier that covers typical short voiceovers." }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a watermark or a duration limit?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No watermark and no fixed duration limit. Very long scripts are split into chunks and stitched, which keeps each request inside the model's limits." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert the WAV to MP3 later?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export from your editor, or use any converter. Compressing once at the end avoids the quality loss of repeated MP3 exports." }
+              },
+              {
+                "@type": "Question",
+                "name": "Why 24 kHz and not 44.1 kHz?",
+                "acceptedAnswer": { "@type": "Answer", "text": "24 kHz is what the Gemini TTS model returns. Upsampling to 44.1 kHz would add no detail, only a larger file." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="bar">
@@ -221,10 +260,19 @@
       </details>
 
       <footer>
-        <a href="/">Voice Maker</a>
-        <a href="/gemini-tts-voices">Gemini TTS voices</a>
-        <a href="/hinglish-text-to-speech">Hinglish text to speech</a>
-        <span>Updated 3 December 2026</span>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">All 30 voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <span>Updated 6 December 2026</span>
       </footer>
     </main>
   </body>

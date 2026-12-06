@@ -842,13 +842,29 @@ export default function App() {
           <div className="seoBlock">
             <h2 className="seoTitle">Go deeper</h2>
             <div className="seoLinks">
+              <a href="/gemini-tts">
+                Gemini TTS — models, pricing and how it works
+                <span>Guide</span>
+              </a>
               <a href="/gemini-tts-voices">
                 Gemini TTS voices — all 30 names, gender and style
                 <span>Reference list</span>
               </a>
+              <a href="/gemini-tts-api-key">
+                Get a free Gemini API key
+                <span>Setup</span>
+              </a>
+              <a href="/hindi-text-to-speech">
+                Hindi text to speech — Devanagari and Roman Hindi
+                <span>Guide</span>
+              </a>
               <a href="/hinglish-text-to-speech">
                 Hinglish text to speech — Hindi-English scripts
                 <span>Guide</span>
+              </a>
+              <a href="/youtube-shorts-voiceover">
+                Voiceover for Shorts and Reels
+                <span>Workflow</span>
               </a>
               <a href="/free-text-to-speech-wav-download">
                 Free text to speech with WAV download
@@ -873,9 +889,15 @@ export default function App() {
         <footer className="foot">
           <span>Voice Maker · powered by Gemini TTS</span>
           <nav className="footLinks" aria-label="Site">
-            <a href="/gemini-tts-voices">Gemini TTS voices</a>
+            <a href="/gemini-tts">Gemini TTS</a>
+            <a href="/gemini-tts-voices">Voices</a>
+            <a href="/gemini-tts-api-key">API key</a>
+            <a href="/hindi-text-to-speech">Hindi TTS</a>
             <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+            <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
             <a href="/free-text-to-speech-wav-download">WAV download</a>
+            <a href="/about">About</a>
+            <a href="/privacy">Privacy</a>
           </nav>
           <span>
             Your key stays in this browser.{" "}

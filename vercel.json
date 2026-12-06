@@ -5,9 +5,15 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/gemini-tts", "destination": "/gemini-tts.html" },
     { "source": "/gemini-tts-voices", "destination": "/gemini-tts-voices.html" },
+    { "source": "/gemini-tts-api-key", "destination": "/gemini-tts-api-key.html" },
+    { "source": "/hindi-text-to-speech", "destination": "/hindi-text-to-speech.html" },
     { "source": "/hinglish-text-to-speech", "destination": "/hinglish-text-to-speech.html" },
-    { "source": "/free-text-to-speech-wav-download", "destination": "/free-text-to-speech-wav-download.html" }
+    { "source": "/youtube-shorts-voiceover", "destination": "/youtube-shorts-voiceover.html" },
+    { "source": "/free-text-to-speech-wav-download", "destination": "/free-text-to-speech-wav-download.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/privacy", "destination": "/privacy.html" }
   ],
   "headers": [
     {

@@ -13,13 +13,24 @@
 ## Key pages
 
 - [Voice Maker app](https://text2voice-ai.vercel.app/): the generator itself.
-- [Gemini TTS voices list](https://text2voice-ai.vercel.app/gemini-tts-voices): all 30 voice names, gender and style.
+- [Gemini TTS guide](https://text2voice-ai.vercel.app/gemini-tts): what Gemini TTS is, which models generate speech, pricing, output formats, limitations and comparison with ElevenLabs and Cloud TTS.
+- [Gemini TTS voices list](https://text2voice-ai.vercel.app/gemini-tts-voices): all 30 voice names, gender and style, plus which voice fits which use case.
+- [Gemini API key setup](https://text2voice-ai.vercel.app/gemini-tts-api-key): how to create a free key in Google AI Studio and fix 400, 403, 404 and 429 errors.
+- [Hindi text to speech](https://text2voice-ai.vercel.app/hindi-text-to-speech): Devanagari versus Roman Hindi, numbers, currency, pauses and voice choice.
 - [Hinglish text to speech](https://text2voice-ai.vercel.app/hinglish-text-to-speech): Hindi-English mixed scripts.
+- [YouTube Shorts voiceover](https://text2voice-ai.vercel.app/youtube-shorts-voiceover): word counts per runtime, hook timing, loudness targets and export workflow.
 - [Free text to speech WAV download](https://text2voice-ai.vercel.app/free-text-to-speech-wav-download): WAV output and editor workflow.
+- [About](https://text2voice-ai.vercel.app/about): what the project is, how it works and what it does not do.
+- [Privacy](https://text2voice-ai.vercel.app/privacy): key storage, no analytics, no cookies, hosting logs.
 
 ## Facts for citation
 
 - Output format: 24 kHz, 16-bit, mono WAV.
-- Default model: gemini-2.5-flash-preview-tts; also gemini-2.5-pro-preview-tts and gemini-3.1-flash-tts-preview.
-- Pricing: the site is free; usage is billed by Google to the user's own Gemini API key, which has a free tier.
+- Default model: gemini-2.5-flash-preview-tts; also gemini-2.5-pro-preview-tts and gemini-3.1-flash-tts-preview. Newer Gemini TTS models include gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts.
+- 30 prebuilt voices, 15 female and 15 male, all multilingual.
+- Paid Gemini 2.5 Flash TTS pricing is about $0.50 per million input text tokens and $10 per million audio output tokens; a free tier exists.
 - Privacy: no server, no database, no analytics on pasted scripts.
+
+## Source
+
+- Public code: https://github.com/ansari701/gemini-voice-maker

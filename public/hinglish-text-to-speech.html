@@ -92,6 +92,45 @@
         "publisher": { "@type": "Organization", "name": "Voice Maker" }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Voice Maker", "item": "https://text2voice-ai.vercel.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Hinglish text to speech", "item": "https://text2voice-ai.vercel.app/hinglish-text-to-speech" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Gemini TTS understand Hinglish?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The model is multilingual and handles mid-sentence switching. Quality is best when the script is consistently spelled and sentences are short." }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I write Hindi in Devanagari or Roman letters?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Both work. Devanagari gives more predictable pronunciation; Romanised Hindi is faster to write and usually reads naturally if spelling is consistent." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I get an Indian English accent with an English script?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Set the accent to Indian English and pin the language to English (India). That keeps the script in English while the delivery matches Indian listeners." }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the audio free to use?",
+                "acceptedAnswer": { "@type": "Answer", "text": "The generator is free; usage is billed to your own Google Gemini API key, which has a free tier. Commercial use depends on Google's Gemini API terms." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="bar">
@@ -220,10 +259,19 @@
       </details>
 
       <footer>
-        <a href="/">Voice Maker</a>
-        <a href="/gemini-tts-voices">Gemini TTS voices</a>
-        <a href="/free-text-to-speech-wav-download">Text to speech WAV download</a>
-        <span>Updated 3 December 2026</span>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">All 30 voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <span>Updated 6 December 2026</span>
       </footer>
     </main>
   </body>

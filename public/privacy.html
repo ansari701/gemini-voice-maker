@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy — Voice Maker Keeps Your Key and Script on Your Device</title>
+    <meta
+      name="description"
+      content="Voice Maker has no backend. Your Gemini API key stays in browser local storage, your script goes only to Google's API, and there are no cookies or analytics."
+    />
+    <link rel="canonical" href="https://text2voice-ai.vercel.app/privacy" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#faf7f0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/guide.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Voice Maker" />
+    <meta property="og:title" content="Privacy — Voice Maker" />
+    <meta property="og:description" content="No backend, no cookies, no analytics. The key stays in your browser." />
+    <meta property="og:url" content="https://text2voice-ai.vercel.app/privacy" />
+    <meta property="og:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://text2voice-ai.vercel.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "PrivacyPolicy",
+        "@id": "https://text2voice-ai.vercel.app/privacy#policy",
+        "url": "https://text2voice-ai.vercel.app/privacy",
+        "name": "Voice Maker privacy policy",
+        "inLanguage": "en",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "isPartOf": { "@id": "https://text2voice-ai.vercel.app/#website" }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="mark"><i></i><i></i><i></i><i></i></span>
+          Voice<b>Maker</b>
+        </a>
+        <a class="cta" href="/">Open the generator</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Voice Maker</a> › <span>Privacy</span>
+      </nav>
+
+      <p class="eyebrow">Privacy</p>
+      <h1>Your key and your script stay on your device</h1>
+      <p class="meta">Effective 6 December 2026</p>
+      <p class="lede">
+        Voice Maker is a static website with no backend. There is no database to breach and no account to
+        delete, because no account exists. This page states exactly what happens to your data so you can
+        verify it rather than take it on trust.
+      </p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>No account, no email, no password.</li>
+        <li>No cookies for tracking, no analytics, no advertising pixels.</li>
+        <li>Your Gemini API key is stored in this browser and sent only to Google.</li>
+        <li>Your script is sent only to Google's Gemini API, and only when you press generate.</li>
+        <li>Generated audio is created in your browser and is never uploaded.</li>
+      </ul>
+
+      <h2>What is stored on your device</h2>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Where</th><th>Why</th><th>How to remove</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gemini API key</td>
+            <td><code>localStorage</code></td>
+            <td>So you do not re-enter it on every visit</td>
+            <td>Use <em>Remove key</em> in the app, or clear site data</td>
+          </tr>
+          <tr>
+            <td>Theme preference</td>
+            <td><code>localStorage</code></td>
+            <td>Remember light or dark mode</td>
+            <td>Clear site data</td>
+          </tr>
+          <tr>
+            <td>Last used voice and settings</td>
+            <td>In memory</td>
+            <td>Convenience within the tab session</td>
+            <td>Close the tab</td>
+          </tr>
+          <tr>
+            <td>Your script</td>
+            <td>In memory</td>
+            <td>Needed to generate audio</td>
+            <td>Close the tab</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>What leaves your browser</h2>
+      <p>
+        When you generate, the app sends your script and your key directly from your browser to
+        <code>generativelanguage.googleapis.com</code>, Google's Gemini API. That request is covered by
+        Google's terms and privacy policy, not ours. Google receives the text you asked to convert, the voice
+        settings, and standard request metadata such as your IP address.
+      </p>
+      <p>
+        If you never press generate, no script text leaves your device at all. Loading a page only fetches
+        static files from the site's host.
+      </p>
+
+      <h2>What we never see</h2>
+      <ul>
+        <li>The content of your scripts.</li>
+        <li>Your API key. It is not proxied, logged or transmitted to any server we control.</li>
+        <li>Your generated audio.</li>
+        <li>Any identifier that links visits together, because none is created.</li>
+      </ul>
+
+      <h2>Hosting logs</h2>
+      <p>
+        The site is served by Vercel, which keeps standard access logs (IP address, user agent, requested URL,
+        timestamp) for security and abuse prevention, as almost every web host does. Those logs are generated
+        by the host, not by code on this site, and are not joined to anything you paste into the app.
+      </p>
+
+      <h2>Third parties</h2>
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Purpose</th><th>Data</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vercel</td><td>Serves the static site</td><td>Standard server logs</td></tr>
+          <tr><td>Google Gemini API</td><td>Generates speech</td><td>Script text, voice settings, API key</td></tr>
+        </tbody>
+      </table>
+      <p>
+        There are no advertising networks, no social embeds, no tag managers and no third-party fonts loaded
+        from a CDN.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The app is not directed at children under 13 and collects no personal information from anyone,
+        regardless of age.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li><strong>Remove the key:</strong> use the remove option in the app, or clear site data in your browser.</li>
+        <li><strong>Use without storing a key:</strong> paste it, generate, then remove it before closing the tab.</li>
+        <li><strong>Verify the claim:</strong> open DevTools → Network and watch where requests go. All generation traffic should target <code>generativelanguage.googleapis.com</code>.</li>
+        <li><strong>Revoke a lost key:</strong> delete it in Google AI Studio and create a new one.</li>
+      </ul>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the effective date above changes with it. Because there is no account system,
+        there is nothing to notify you about individually; the current version is always this page.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or corrections: <a href="https://github.com/ansari701/gemini-voice-maker/issues" rel="noopener" target="_blank">open an issue</a>.
+        For how the app works, see <a href="/about">About</a>.
+      </p>
+
+      <footer>
+        <nav aria-label="Site">
+          <a href="/">Voice Maker</a>
+          <a href="/gemini-tts">Gemini TTS</a>
+          <a href="/gemini-tts-voices">Voices</a>
+          <a href="/gemini-tts-api-key">API key</a>
+          <a href="/hindi-text-to-speech">Hindi TTS</a>
+          <a href="/hinglish-text-to-speech">Hinglish TTS</a>
+          <a href="/youtube-shorts-voiceover">Shorts voiceover</a>
+          <a href="/free-text-to-speech-wav-download">WAV download</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+        <p>Voice Maker · powered by Gemini TTS · updated 6 December 2026</p>
+      </footer>
+    </main>
+  </body>
+</html>
