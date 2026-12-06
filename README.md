@@ -95,7 +95,7 @@ The key is saved per browser and per domain. If you move from a preview URL to a
 
 ## Preview samples
 
-The voice picker plays a two-second sample for each voice without asking the visitor for a key. Those samples are static files, generated once:
+The voice picker plays a short sample for each voice without asking the visitor for a key. Those samples are static files, generated once:
 
 ```bash
 node scripts/generate-samples.mjs <GEMINI_API_KEY>

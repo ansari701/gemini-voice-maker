@@ -1,0 +1,203 @@
+{
+  "generatedAt": "2026-12-06T12:29:18.699Z",
+  "voices": [
+    {
+      "name": "Kore",
+      "file": "kore.wav",
+      "durationSec": 4.8,
+      "bytes": 230970
+    },
+    {
+      "name": "Puck",
+      "file": "puck.wav",
+      "durationSec": 4.5,
+      "bytes": 215610
+    },
+    {
+      "name": "Charon",
+      "file": "charon.wav",
+      "durationSec": 2.9,
+      "bytes": 136890
+    },
+    {
+      "name": "Zephyr",
+      "file": "zephyr.wav",
+      "durationSec": 4.9,
+      "bytes": 234810
+    },
+    {
+      "name": "Fenrir",
+      "file": "fenrir.wav",
+      "durationSec": 4.9,
+      "bytes": 234810
+    },
+    {
+      "name": "Leda",
+      "file": "leda.wav",
+      "durationSec": 3.5,
+      "bytes": 167610
+    },
+    {
+      "name": "Orus",
+      "file": "orus.wav",
+      "durationSec": 4.7,
+      "bytes": 227130
+    },
+    {
+      "name": "Aoede",
+      "file": "aoede.wav",
+      "durationSec": 3.5,
+      "bytes": 167610
+    },
+    {
+      "name": "Callirrhoe",
+      "file": "callirrhoe.wav",
+      "durationSec": 5.2,
+      "bytes": 250170
+    },
+    {
+      "name": "Autonoe",
+      "file": "autonoe.wav",
+      "durationSec": 5.5,
+      "bytes": 263610
+    },
+    {
+      "name": "Enceladus",
+      "file": "enceladus.wav",
+      "durationSec": 5.2,
+      "bytes": 250170
+    },
+    {
+      "name": "Iapetus",
+      "file": "iapetus.wav",
+      "durationSec": 4.7,
+      "bytes": 226160,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Umbriel",
+      "file": "umbriel.wav",
+      "durationSec": 5,
+      "bytes": 240570
+    },
+    {
+      "name": "Algieba",
+      "file": "algieba.wav",
+      "durationSec": 5.1,
+      "bytes": 243920,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Despina",
+      "file": "despina.wav",
+      "durationSec": 5.8,
+      "bytes": 278000,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Erinome",
+      "file": "erinome.wav",
+      "durationSec": 5.2,
+      "bytes": 248720,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Algenib",
+      "file": "algenib.wav",
+      "durationSec": 4.6,
+      "bytes": 221360,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Rasalgethi",
+      "file": "rasalgethi.wav",
+      "durationSec": 5.5,
+      "bytes": 264080,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Laomedeia",
+      "file": "laomedeia.wav",
+      "durationSec": 5.1,
+      "bytes": 242480,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Achernar",
+      "file": "achernar.wav",
+      "durationSec": 4.5,
+      "bytes": 217520,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Alnilam",
+      "file": "alnilam.wav",
+      "durationSec": 4.6,
+      "bytes": 220400,
+      "model": "gemini-3.8-flash-tts"
+    },
+    {
+      "name": "Schedar",
+      "file": "schedar.wav",
+      "durationSec": 4.9,
+      "bytes": 237200,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Gacrux",
+      "file": "gacrux.wav",
+      "durationSec": 5.7,
+      "bytes": 274160,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Pulcherrima",
+      "file": "pulcherrima.wav",
+      "durationSec": 5.4,
+      "bytes": 259760,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Achird",
+      "file": "achird.wav",
+      "durationSec": 5.1,
+      "bytes": 242480,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Zubenelgenubi",
+      "file": "zubenelgenubi.wav",
+      "durationSec": 5.2,
+      "bytes": 248240,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Vindemiatrix",
+      "file": "vindemiatrix.wav",
+      "durationSec": 5.5,
+      "bytes": 264560,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Sadachbia",
+      "file": "sadachbia.wav",
+      "durationSec": 5,
+      "bytes": 237680,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Sadaltager",
+      "file": "sadaltager.wav",
+      "durationSec": 4.9,
+      "bytes": 234320,
+      "model": "gemini-3.8-flash-lite-tts"
+    },
+    {
+      "name": "Sulafat",
+      "file": "sulafat.wav",
+      "durationSec": 5,
+      "bytes": 238160,
+      "model": "gemini-3.8-flash-lite-tts"
+    }
+  ]
+}

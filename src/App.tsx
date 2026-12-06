@@ -847,7 +847,7 @@ export default function App() {
             <p className="seoText">
               Gemini ships 30 prebuilt voices: 15 female and 15 male. Each one has a different texture, from
               firm and informative to breezy and excitable. Press the play button on any voice in the picker
-              above to hear a two-second sample — no API key needed.
+              above to hear a short sample — no API key needed.
             </p>
             <ul className="seoVoiceList">
               {voiceCatalog.voices.map((item) => (
@@ -1067,7 +1067,7 @@ function VoicePicker({ value, onChange }: { value: string; onChange: (name: stri
                   className={"chipPlay" + (previewing === item.name ? " chipPlayActive" : "")}
                   onClick={() => togglePreview(sample)}
                   aria-label={(previewing === item.name ? "Stop " : "Play ") + item.name + " sample"}
-                  title="Hear a 2-second sample"
+                  title="Hear a short sample"
                 >
                   {previewing === item.name ? <Square size={10} /> : <Play size={10} />}
                 </button>
@@ -1078,7 +1078,7 @@ function VoicePicker({ value, onChange }: { value: string; onChange: (name: stri
         {filtered.length === 0 ? <p className="empty">No voice matches that.</p> : null}
       </div>
       {samples && samples.size > 0 ? (
-        <p className="voiceHint">Tap ▶ on any voice to hear a 2-second sample. No key needed.</p>
+        <p className="voiceHint">Tap ▶ on any voice to hear a short sample. No key needed.</p>
       ) : null}
     </div>
   );

@@ -1,10 +1,18 @@
 // Generates the 30 preview samples that ship in public/samples/.
 //
-//   node scripts/generate-samples.mjs <GEMINI_API_KEY> [--force]
+//   node scripts/generate-samples.mjs <GEMINI_API_KEY> [options]
 //
-// Each voice gets a ~2.5 second WAV used by the play button in the voice
-// picker, so visitors can hear a voice without entering a key. Re-running
-// skips files that already exist unless --force is passed.
+// Options:
+//   --force                 rebuild every sample, even if the file exists
+//   --dry                   list the 30 voices and exit
+//   --model=<id>            TTS model (default gemini-2.5-flash-preview-tts)
+//   --text=<template>       spoken line, {name} is replaced by the voice name
+//   --jobs=<n>              parallel requests (default 2)
+//
+// Each voice gets a short WAV used by the play button in the voice picker, so
+// visitors can hear a voice without entering a key. Re-running skips files that
+// already exist. On the free tier the daily request quota is small, so split
+// the 30 voices across models and days if you hit a 429.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -15,17 +23,19 @@ const root = path.resolve(here, "..");
 const outDir = path.join(root, "public", "samples");
 
 const args = process.argv.slice(2);
+const option = (name) => args.find((arg) => arg.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
 const key = args.find((arg) => !arg.startsWith("--")) || process.env.GEMINI_API_KEY;
 const force = args.includes("--force");
 const dry = args.includes("--dry");
+const MODEL = option("model") || "gemini-2.5-flash-preview-tts";
+const TEXT = option("text") || "Namaste. This is the {name} voice. Here is how I sound.";
+const JOBS = Math.max(1, Number(option("jobs") || 2));
+const SAMPLE_RATE = 24000;
 
 if (!key && !dry) {
   console.error("Missing key. Usage: node scripts/generate-samples.mjs <GEMINI_API_KEY> [--force]");
   process.exit(1);
 }
-
-const MODEL = "gemini-2.5-flash-preview-tts";
-const SAMPLE_RATE = 24000;
 
 const catalog = fs.readFileSync(path.join(root, "src", "lib", "voiceCatalog.ts"), "utf8");
 const names = [...catalog.matchAll(/\{\s*name:\s*"([^"]+)",\s*tag:/g)].map((m) => m[1]);
@@ -60,17 +70,18 @@ function wav(pcm, sampleRate) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+let quotaGone = false;
+
 async function speak(name) {
-  const text = `Namaste. This is the ${name} voice. Here is how I sound.`;
   const body = {
-    contents: [{ parts: [{ text }] }],
+    contents: [{ parts: [{ text: TEXT.replaceAll("{name}", name) }] }],
     generationConfig: {
       responseModalities: ["AUDIO"],
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: name } } },
     },
   };
 
-  for (let attempt = 1; attempt <= 8; attempt++) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${key}`,
       {
@@ -80,36 +91,72 @@ async function speak(name) {
       },
     );
 
-    if (res.status === 429 || res.status >= 500) {
+    const raw = await res.text();
+    let json = null;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      /* non-JSON error page */
+    }
+
+    if (res.status === 429) {
+      const message = json?.error?.message || raw;
+      if (/per day|daily/i.test(message) || json?.error?.details?.some((d) => d.quotaId?.includes("PerDay"))) {
+        quotaGone = true;
+        const retry = /retry in ([^.]+)/i.exec(message)?.[1];
+        throw new Error(`Daily quota exhausted${retry ? ` (resets in ${retry})` : ""}`);
+      }
       const wait = 4000 * attempt;
+      console.log(`retry  ${name} in ${Math.round(wait / 1000)}s (HTTP 429)`);
+      await sleep(wait);
+      continue;
+    }
+
+    if (res.status >= 500) {
+      const wait = 3000 * attempt;
       console.log(`retry  ${name} in ${Math.round(wait / 1000)}s (HTTP ${res.status})`);
       await sleep(wait);
       continue;
     }
 
     if (!res.ok) {
-      const detail = await res.text();
-      throw new Error(`${res.status} ${detail.slice(0, 200)}`);
+      throw new Error(`${res.status} ${raw.slice(0, 180)}`);
     }
 
-    const json = await res.json();
     const inline = json?.candidates?.[0]?.content?.parts?.find((part) => part.inlineData)?.inlineData;
-    if (!inline?.data) throw new Error("No audio in response: " + JSON.stringify(json).slice(0, 200));
+    if (!inline?.data) {
+      const reason = json?.promptFeedback?.blockReason;
+      throw new Error(reason ? `blocked (${reason})` : "no audio in response");
+    }
 
-    const rate = Number(/rate=(\d+)/.exec(inline.mimeType || "")?.[1] || SAMPLE_RATE);
-    return wav(Buffer.from(inline.data, "base64"), rate);
+    const mime = inline.mimeType || "";
+    const audioBytes = Buffer.from(inline.data, "base64");
+
+    // Some models return a finished WAV; the 2.5 preview models return raw PCM.
+    if (/wav/i.test(mime)) {
+      const rate = audioBytes.length > 44 ? audioBytes.readUInt32LE(24) : SAMPLE_RATE;
+      return { bytes: audioBytes, rate };
+    }
+
+    const rate = Number(/rate=(\d+)/.exec(mime)?.[1] || SAMPLE_RATE);
+    return { bytes: wav(audioBytes, rate), rate };
   }
 
-  throw new Error("Still rate limited after 8 attempts");
+  throw new Error("Still rate limited after 6 attempts");
 }
 
 fs.mkdirSync(outDir, { recursive: true });
 
-const manifest = { model: MODEL, generatedAt: new Date().toISOString(), voices: [] };
-for (const entry of fs.existsSync(path.join(outDir, "index.json"))
-  ? JSON.parse(fs.readFileSync(path.join(outDir, "index.json"), "utf8")).voices || []
-  : []) {
-  manifest.voices.push(entry);
+const manifestPath = path.join(outDir, "index.json");
+const manifest = { generatedAt: new Date().toISOString(), voices: [] };
+if (fs.existsSync(manifestPath)) {
+  try {
+    const previous = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    manifest.generatedAt = previous.generatedAt || manifest.generatedAt;
+    manifest.voices = Array.isArray(previous.voices) ? previous.voices : [];
+  } catch {
+    /* start fresh */
+  }
 }
 
 const queue = [...names];
@@ -117,6 +164,7 @@ const failures = [];
 
 async function worker() {
   for (;;) {
+    if (quotaGone) return;
     const name = queue.shift();
     if (!name) return;
 
@@ -128,25 +176,27 @@ async function worker() {
     }
 
     try {
-      const bytes = await speak(name);
+      const { bytes, rate } = await speak(name);
       fs.writeFileSync(target, bytes);
-      const durationSec = Math.round(((bytes.length - 44) / (SAMPLE_RATE * 2)) * 10) / 10;
+      const durationSec = Math.round(((bytes.length - 44) / (rate * 2)) * 10) / 10;
       manifest.voices = manifest.voices.filter((v) => v.name !== name);
-      manifest.voices.push({ name, file, durationSec, bytes: bytes.length });
+      manifest.voices.push({ name, file, durationSec, bytes: bytes.length, model: MODEL });
       console.log(`ok     ${name}  ${durationSec}s  ${Math.round(bytes.length / 1024)} KB`);
     } catch (error) {
       failures.push({ name, error: String(error.message || error) });
       console.error(`FAILED ${name}: ${error.message || error}`);
+      if (quotaGone) return;
     }
   }
 }
 
-await Promise.all([worker(), worker()]);
+await Promise.all(Array.from({ length: JOBS }, () => worker()));
 
 manifest.voices.sort((a, b) => names.indexOf(a.name) - names.indexOf(b.name));
-fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(manifest, null, 2) + "\n");
+fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 
-console.log(`\n${manifest.voices.length}/30 samples in public/samples`);
+const done = fs.readdirSync(outDir).filter((file) => file.endsWith(".wav")).length;
+console.log(`\n${done}/30 samples in public/samples (${manifest.voices.length} in index.json)`);
 if (failures.length) {
   console.error(`${failures.length} failed: ${failures.map((f) => f.name).join(", ")}`);
   process.exit(1);
