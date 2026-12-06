@@ -43,13 +43,13 @@ Keyword → page map. One primary intent per URL; no two pages compete for the s
 
 Backlinks cannot be created without the owner's accounts. Priority order for manual work:
 
-1. **Hashnode** — publish the technical post in `content/hashnode-gemini-tts.md`. Link to the app and two guides.
-2. **Dev.to** — same post is valid there; change the intro so it is not byte-identical.
+1. ~~**Dev.to**~~ — **published** at https://dev.to/mark_arshad_a81959ae97fda/why-most-ai-voiceovers-sound-fake-and-the-9-fixes-that-actually-work-4n85, canonical set to `/blog/why-ai-voiceovers-sound-fake`.
+2. **Hashnode** — same article, set the canonical/original URL to `/blog/why-ai-voiceovers-sound-fake`. The GraphQL API needs Hashnode Pro since May 2026, so publish from the editor.
 3. **GitHub** — repo README links to the live site (already set). Repo topics and description also set.
 4. **Product Hunt / AlternativeTo** — list as a free Gemini TTS front end. AlternativeTo listings rank and send traffic.
 5. **Reddit** — r/SideProject, r/InternetIsBeautiful, r/artificial. One post each, disclose that you built it, answer comments.
-6. **Hacker News** — Show HN, once, with the technical angle (no backend, no key stored on a server).
-7. **Quora / Stack Overflow** — answer existing "how to get Gemini TTS working" questions with a real answer, link only where it helps.
+6. **Hacker News** — Show HN, once, with the angle that the app is free and needs no account.
+7. **Quora / Stack Overflow** — answer existing "how to make a Hindi voiceover" questions with a real answer, link only where it helps.
 8. **YouTube** — one 60-second demo video using the tool; description link. Video results also surface in Google.
 
 Avoid: paid link networks, comment spam, PBNs, and "submit your site to 500 directories" services. They cost more than they return.
