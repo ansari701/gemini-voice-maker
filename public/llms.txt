@@ -20,6 +20,7 @@
 - [Hinglish text to speech](https://text2voice-ai.vercel.app/hinglish-text-to-speech): Hindi-English mixed scripts.
 - [YouTube Shorts voiceover](https://text2voice-ai.vercel.app/youtube-shorts-voiceover): word counts per runtime, hook timing, loudness targets and export workflow.
 - [Free text to speech WAV download](https://text2voice-ai.vercel.app/free-text-to-speech-wav-download): WAV output and editor workflow.
+- [Why AI voiceovers sound fake](https://text2voice-ai.vercel.app/blog/why-ai-voiceovers-sound-fake): nine script fixes for numbers, names, pauses and voice choice, including Hindi and Hinglish.
 - [About](https://text2voice-ai.vercel.app/about): what the project is, how it works and what it does not do.
 - [Privacy](https://text2voice-ai.vercel.app/privacy): key storage, no analytics, no cookies, hosting logs.
 

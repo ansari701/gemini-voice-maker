@@ -12,6 +12,7 @@
     { "source": "/hinglish-text-to-speech", "destination": "/hinglish-text-to-speech.html" },
     { "source": "/youtube-shorts-voiceover", "destination": "/youtube-shorts-voiceover.html" },
     { "source": "/free-text-to-speech-wav-download", "destination": "/free-text-to-speech-wav-download.html" },
+    { "source": "/blog/why-ai-voiceovers-sound-fake", "destination": "/blog/why-ai-voiceovers-sound-fake.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/privacy", "destination": "/privacy.html" }
   ],

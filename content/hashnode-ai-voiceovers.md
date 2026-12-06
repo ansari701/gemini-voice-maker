@@ -56,15 +56,15 @@ This is the highest-leverage change and the one most people skip.
 
 A single paragraph becomes one flat block of speech. A script broken into short lines gets natural pauses at each break, because the model treats line breaks as breath points.
 
-```
-Most reels fail in the first two seconds.
+Take this:
 
-Not because the edit is bad.
+> Most reels fail in the first two seconds.
+>
+> Not because the edit is bad.
+>
+> Because the first line was a greeting.
 
-Because the first line was a greeting.
-```
-
-Read that out loud. The pauses are already in it. That is the rhythm you want, and you got it without touching a single setting.
+Read it out loud. The pauses are already there. That is the rhythm you want, and you got it without touching a single setting.
 
 ## 5. Match the voice to the format, not to your taste
 
