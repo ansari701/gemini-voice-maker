@@ -1,6 +1,6 @@
 # Voice Maker — Gemini TTS
 
-**Live app:** https://gemini-voice-maker.vercel.app
+**Live app:** https://text2voice-ai.vercel.app
 
 A fast browser-only text-to-speech app. Bring your own Google Gemini API key, paste a script, pick one of 30 voices, and download a clean WAV.
 
@@ -51,7 +51,7 @@ When asked:
 - Set up and deploy? **Y**
 - Which scope? your account
 - Link to existing project? **N**
-- Project name: `gemini-voice-maker`
+- Project name: `text2voice-ai`
 - Directory: `./`
 - Override settings? **N**
 

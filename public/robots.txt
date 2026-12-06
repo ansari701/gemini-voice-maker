@@ -4,4 +4,4 @@ Allow: /
 # Block nothing on this site; everything is public.
 Disallow:
 
-Sitemap: https://gemini-voice-maker.vercel.app/sitemap.xml
+Sitemap: https://text2voice-ai.vercel.app/sitemap.xml

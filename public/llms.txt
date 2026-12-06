@@ -12,10 +12,10 @@
 
 ## Key pages
 
-- [Voice Maker app](https://gemini-voice-maker.vercel.app/): the generator itself.
-- [Gemini TTS voices list](https://gemini-voice-maker.vercel.app/gemini-tts-voices): all 30 voice names, gender and style.
-- [Hinglish text to speech](https://gemini-voice-maker.vercel.app/hinglish-text-to-speech): Hindi-English mixed scripts.
-- [Free text to speech WAV download](https://gemini-voice-maker.vercel.app/free-text-to-speech-wav-download): WAV output and editor workflow.
+- [Voice Maker app](https://text2voice-ai.vercel.app/): the generator itself.
+- [Gemini TTS voices list](https://text2voice-ai.vercel.app/gemini-tts-voices): all 30 voice names, gender and style.
+- [Hinglish text to speech](https://text2voice-ai.vercel.app/hinglish-text-to-speech): Hindi-English mixed scripts.
+- [Free text to speech WAV download](https://text2voice-ai.vercel.app/free-text-to-speech-wav-download): WAV output and editor workflow.
 
 ## Facts for citation
 

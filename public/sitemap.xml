@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://gemini-voice-maker.vercel.app/</loc>
+    <loc>https://text2voice-ai.vercel.app/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://gemini-voice-maker.vercel.app/gemini-tts-voices</loc>
+    <loc>https://text2voice-ai.vercel.app/gemini-tts-voices</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gemini-voice-maker.vercel.app/hinglish-text-to-speech</loc>
+    <loc>https://text2voice-ai.vercel.app/hinglish-text-to-speech</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gemini-voice-maker.vercel.app/free-text-to-speech-wav-download</loc>
+    <loc>https://text2voice-ai.vercel.app/free-text-to-speech-wav-download</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
